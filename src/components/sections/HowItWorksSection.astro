@@ -3,81 +3,131 @@ import { howItWorksSteps } from '../../data/site-data';
 import SectionHeading from '../ui/SectionHeading.astro';
 import AppStoreButtons from '../ui/AppStoreButtons.astro';
 
-const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=500&q=80`;
 const [s1, s2, s3] = howItWorksSteps;
-const card = 'relative overflow-hidden rounded-[28px] border border-[#ececec] bg-[linear-gradient(180deg,#f7fbff_0%,#e6f1fc_100%)]';
+const card = 'relative overflow-hidden rounded-[28px] border border-[#e3ebf8] bg-[linear-gradient(180deg,#f6f9ff_0%,#e6efff_100%)]';
 ---
 
-<section id="how" class="px-5 pt-[170px]">
+<section id="how-it-works" class="px-5 pt-[170px]">
   <div class="mx-auto max-w-[1080px]">
     <div class="reveal">
       <SectionHeading
-        tag="How Its Work"
-        title={'From Planning to<br /> <span>Discovery in Seconds</span>'}
-        description="From elite snowboarding prep to global exploration—follow these three steps to unlock your full potential."
-        descClass="max-w-[390px]"
+        tag="Cara Kerja"
+        title={'Mulai Kelola Uang<br /> <span>Dalam Hitungan Detik</span>'}
+        description="Tiga langkah sederhana untuk mencatat setiap transaksi, memantau aset, dan menjaga anggaran tetap aman."
+        descClass="max-w-[420px]"
       />
     </div>
 
     <div class="mt-[56px] grid grid-cols-1 gap-x-[24px] gap-y-10 md:grid-cols-3">
       <!-- Langkah 1: visual atas, teks bawah -->
       <div class="reveal">
-        <div class={`${card} h-[390px]`}>
+        <div class={`${card} h-[390px] px-[22px] pt-[38px]`}>
           <div class="absolute inset-x-0 bottom-0 h-[120px] bg-[radial-gradient(ellipse_at_50%_100%,#fff,transparent_70%)]"></div>
-          <div class="absolute left-[34px] top-[96px] h-[190px] w-[130px] -rotate-[9deg] overflow-hidden rounded-[16px] border-[4px] border-white bg-[linear-gradient(180deg,#e7a15b,#6b8fb5)] shadow-xl"><img src={u('photo-1523906834658-6e24ef2386f9')} alt="" class="h-full w-full object-cover" loading="lazy" /></div>
-          <div class="absolute left-[92px] top-[70px] z-10 h-[220px] w-[160px] overflow-hidden rounded-[18px] border-[4px] border-white bg-[linear-gradient(180deg,#7fa8d6,#e2b48a)] shadow-2xl">
-            <img src={u('photo-1493976040374-85c8e12f0c0e')} alt="" class="h-full w-full object-cover" loading="lazy" />
-            <span class="absolute bottom-[10px] right-[10px] flex h-[32px] w-[32px] items-center justify-center rounded-full bg-white text-[14px] shadow">↗</span>
+          <div class="relative rounded-[20px] bg-[linear-gradient(135deg,#0044eb,#0031b8)] p-[16px] text-white shadow-lg">
+            <p class="text-[11px] text-white/80">Total Saldo Gabungan</p>
+            <p class="mt-[4px] text-[20px] font-semibold tracking-[-0.02em]">Rp 18.450.000</p>
+            <p class="mt-[6px] text-[11px] text-emerald-300">+153,57% Bulan Ini • 4 Akun</p>
           </div>
-          <div class="absolute right-[26px] top-[104px] z-20 h-[180px] w-[120px] rotate-[8deg] overflow-hidden rounded-[16px] border-[4px] border-white bg-[linear-gradient(180deg,#d98b4e,#8a5a3a)] shadow-xl"><img src={u('photo-1552832230-c0197dd311b5')} alt="" class="h-full w-full object-cover" loading="lazy" /></div>
+          <div class="relative mt-[12px] space-y-[8px]">
+            <div class="flex items-center justify-between rounded-[14px] border border-[#e3ebf8] bg-white px-[14px] py-[10px] text-[12.5px] shadow-sm">
+              <span class="font-medium text-ink">BCA (Bank)</span>
+              <span class="font-semibold text-ink">Rp 12.500.000</span>
+            </div>
+            <div class="flex items-center justify-between rounded-[14px] border border-[#e3ebf8] bg-white px-[14px] py-[10px] text-[12.5px] shadow-sm">
+              <span class="font-medium text-ink">Mandiri (Bank)</span>
+              <span class="font-semibold text-ink">Rp 4.250.000</span>
+            </div>
+            <div class="flex items-center justify-between rounded-[14px] border border-[#e3ebf8] bg-white px-[14px] py-[10px] text-[12.5px] shadow-sm">
+              <span class="font-medium text-ink">GoPay (E-Wallet)</span>
+              <span class="font-semibold text-ink">Rp 1.200.000</span>
+            </div>
+          </div>
         </div>
         <h3 class="mt-[20px] text-[17px] font-medium tracking-[-0.02em]">{s1.number} : {s1.title}</h3>
-        <p class="mt-[10px] max-w-[260px] text-[14.5px] leading-[26px] text-[#777]">{s1.description}</p>
+        <p class="mt-[10px] max-w-[280px] text-[14.5px] leading-[26px] text-[#777]">{s1.description}</p>
       </div>
 
       <!-- Langkah 2: teks atas, visual bawah -->
       <div class="reveal reveal-delay-1">
         <h3 class="text-[17px] font-medium tracking-[-0.02em]">{s2.number} : {s2.title}</h3>
-        <p class="mt-[10px] max-w-[270px] text-[14.5px] leading-[26px] text-[#777]">{s2.description}</p>
+        <p class="mt-[10px] max-w-[280px] text-[14.5px] leading-[26px] text-[#777]">{s2.description}</p>
         <div class={`${card} mt-[24px] h-[394px] px-[22px] pt-[24px]`}>
-          <div class="rounded-[18px] border border-[#ececec] bg-white p-[10px] shadow-sm">
-            <div class="flex items-center gap-[10px]">
-              <span class="h-[44px] w-[44px] shrink-0 overflow-hidden rounded-[10px] bg-[linear-gradient(135deg,#f4b6c3,#c8566b)]"></span>
-              <span class="text-[12px] leading-tight"><b class="block font-medium">Ramen Night (ラーメン)</b><span class="text-[10.5px] text-[#888]">May 29 • 12:01 AM</span></span>
+          <div class="rounded-[18px] border border-[#ececec] bg-white p-[14px] shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-[12px] font-medium text-mute">Jumlah (Keluar)</span>
+              <span class="rounded-full bg-red-50 px-[10px] py-[2px] text-[10.5px] font-medium text-red-600">Pengeluaran</span>
             </div>
-            <span class="mt-[8px] inline-flex rounded-full bg-[#7db3ee] px-[12px] py-[4px] text-[10.5px] font-medium text-white">Get Ticket</span>
+            <p class="mt-[8px] text-[22px] font-semibold tracking-[-0.02em] text-ink">Rp 45.000</p>
+            <p class="mt-[4px] text-[11.5px] text-mute">Kopi &amp; Makan Siang • GoPay</p>
           </div>
-          <div class="relative mt-[14px] h-[176px] overflow-hidden rounded-[18px] bg-[linear-gradient(180deg,#a9c7ea,#f1b7c4_60%,#c97b8a)] shadow-lg">
-            <img src={u('photo-1493976040374-85c8e12f0c0e')} alt="" class="absolute inset-0 h-full w-full object-cover opacity-90" loading="lazy" />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-[12px] text-white">
-              <b class="block text-[13px] font-medium">Kyoto Zen (あなた)</b>
-              <span class="text-[10px] text-white/80">Gion District, Kyoto</span>
-              <div class="mt-[6px] flex items-center justify-between"><b class="text-[16px] font-medium">$150.00</b><span class="rounded-full bg-[#f9c632] px-[10px] py-[3px] text-[10.5px] font-medium text-ink">Book Now</span></div>
+          <div class="relative mt-[14px] rounded-[18px] border border-[#e3ebf8] bg-white p-[14px] shadow-lg">
+            <div class="flex items-center justify-between">
+              <span class="text-[12px] font-medium text-ink">Detail Transaksi</span>
+              <span class="rounded-full bg-[#eef4ff] px-[10px] py-[3px] text-[10.5px] font-medium text-[#0048ff]">Makanan &amp; Minuman</span>
+            </div>
+            <p class="mt-[10px] text-[12px] text-body">Catatan: Kopi Susu &amp; Nasi Bento</p>
+            <div class="mt-[14px] grid grid-cols-4 gap-2 text-center text-[10.5px] font-medium text-mute">
+              <span class="rounded-[10px] bg-[#f8fafc] py-[8px]">Ubah</span>
+              <span class="rounded-[10px] bg-[#f8fafc] py-[8px]">Salin</span>
+              <span class="rounded-[10px] bg-[#f8fafc] py-[8px]">Bagikan</span>
+              <span class="rounded-[10px] bg-red-50 py-[8px] text-red-600">Hapus</span>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Langkah 3: visual atas, teks bawah -->
-      <div class="reveal reveal-delay-2">
-        <div class={`${card} h-[390px]`}>
-          <div class="absolute inset-x-0 bottom-0 h-[120px] bg-[radial-gradient(ellipse_at_50%_100%,#fff,transparent_70%)]"></div>
-          <div class="absolute left-[56px] right-[-60px] top-[118px] flex items-center gap-[12px] rounded-[26px] border border-[#ececec] bg-white p-[12px] shadow-md">
-            <span class="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full bg-[#cfe6fb] text-[16px]">🏨</span>
-            <span class="whitespace-nowrap text-[13px] leading-tight"><b class="block font-medium">Kyoto Zen Hotel Check-in</b><span class="text-[11.5px] text-[#888]">Check in to your hotel in Gion</span></span>
+      <!-- Langkah 3: visual atas, teks bawah -->
+<div class="reveal reveal-delay-2">
+  <div class={`${card} h-[390px] px-[22px] pt-[24px]`}>
+    <div class="absolute inset-x-0 bottom-0 h-[120px] bg-[radial-gradient(ellipse_at_50%_100%,#fff,transparent_70%)]"></div>
+
+    <!-- Kartu distribusi (sesuai layar Statistik) -->
+    <div class="relative rounded-[20px] border border-[#e3ebf8] bg-white p-[14px] shadow-sm">
+      <p class="text-[12px] font-medium text-ink">Distribusi Transaksi</p>
+      <p class="text-[11px] text-mute">Pengeluaran: Rp 3.326.000</p>
+      <div class="mt-[10px] flex items-center gap-[14px]">
+        <svg viewBox="0 0 42 42" class="h-[92px] w-[92px] shrink-0 -rotate-90" aria-hidden="true">
+          <circle cx="21" cy="21" r="15.915" fill="none" stroke="#8e24aa" stroke-width="6" stroke-dasharray="54.8 45.2" stroke-dashoffset="0"/>
+          <circle cx="21" cy="21" r="15.915" fill="none" stroke="#f57c00" stroke-width="6" stroke-dasharray="18.7 81.3" stroke-dashoffset="-55.62"/>
+          <circle cx="21" cy="21" r="15.915" fill="none" stroke="#e53935" stroke-width="6" stroke-dasharray="10 90" stroke-dashoffset="-75.16"/>
+          <circle cx="21" cy="21" r="15.915" fill="none" stroke="#43a047" stroke-width="6" stroke-dasharray="5.1 94.9" stroke-dashoffset="-85.96"/>
+          <circle cx="21" cy="21" r="15.915" fill="none" stroke="#1e88e5" stroke-width="6" stroke-dasharray="3.8 96.2" stroke-dashoffset="-91.86"/>
+          <circle cx="21" cy="21" r="15.915" fill="none" stroke="#e91e63" stroke-width="6" stroke-dasharray="2.7 97.3" stroke-dashoffset="-96.46"/>
+        </svg>
+        <div class="min-w-0 flex-1 space-y-[8px] text-[11.5px]">
+          <div class="flex items-center gap-[8px]">
+            <span class="h-[26px] w-[4px] shrink-0 rounded-full bg-[#8e24aa]"></span>
+            <span class="flex-1 leading-tight"><b class="block font-medium text-ink">Belanja</b><span class="text-mute">Rp 1.850.000</span></span>
+            <span class="font-medium text-[#8e24aa]">55,62%</span>
           </div>
-          <div class="absolute left-[34px] right-[-80px] top-[184px] flex items-center gap-[12px] rounded-[26px] border border-[#ececec] bg-white p-[12px] shadow-md">
-            <span class="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full bg-[#cfe6fb] text-[16px]">🧭</span>
-            <span class="whitespace-nowrap text-[13px] leading-tight"><b class="block font-medium">Explore Kyoto’s Hidden Gems</b><span class="text-[11.5px] text-[#888]">Discover secret spots and local treasures</span></span>
-          </div>
-          <div class="absolute left-[48px] right-[-70px] top-[250px] flex items-center gap-[12px] rounded-[26px] border border-[#ececec] bg-white p-[12px] shadow-md">
-            <span class="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full bg-[#fbeaa8] text-[16px]">✈</span>
-            <span class="whitespace-nowrap text-[13px] leading-tight"><b class="block font-medium">Sapporo Flight Prices</b><span class="text-[11.5px] text-[#888]">Flights to Sapporo are now cheaper</span></span>
+          <div class="flex items-center gap-[8px]">
+            <span class="h-[26px] w-[4px] shrink-0 rounded-full bg-[#f57c00]"></span>
+            <span class="flex-1 leading-tight"><b class="block font-medium text-ink">Tagihan &amp; Utilitas</b><span class="text-mute">Rp 650.000</span></span>
+            <span class="font-medium text-[#f57c00]">19,54%</span>
           </div>
         </div>
-        <h3 class="mt-[20px] text-[17px] font-medium tracking-[-0.02em]">{s3.number} : {s3.title}</h3>
-        <p class="mt-[10px] max-w-[260px] text-[14.5px] leading-[26px] text-[#777]">{s3.description}</p>
       </div>
+    </div>
+
+    <!-- Kartu pengingat (sesuai layar Pengaturan Notifikasi) -->
+    <div class="relative mt-[12px] rounded-[20px] border border-[#e3ebf8] bg-white p-[14px] shadow-md">
+      <div class="flex items-center justify-between">
+        <span class="text-[12.5px] font-medium text-ink">Makanan &amp; Minuman</span>
+        <span class="relative h-[18px] w-[32px] rounded-full bg-[#0048ff]">
+          <span class="absolute right-[2px] top-[2px] h-[14px] w-[14px] rounded-full bg-white"></span>
+        </span>
+      </div>
+      <div class="mt-[10px] flex items-center gap-[8px] text-[11px]">
+        <span class="text-mute">Ingatkan di</span>
+        <span class="rounded-full border border-[#0048ff] bg-[#eef4ff] px-[10px] py-[3px] font-medium text-[#0048ff]">✓ 80%</span>
+        <span class="rounded-full border border-[#0048ff] bg-[#eef4ff] px-[10px] py-[3px] font-medium text-[#0048ff]">✓ 100%</span>
+      </div>
+    </div>
+  </div>
+  <h3 class="mt-[20px] text-[17px] font-medium tracking-[-0.02em]">{s3.number} : {s3.title}</h3>
+  <p class="mt-[10px] max-w-[280px] text-[14.5px] leading-[26px] text-[#777]">{s3.description}</p>
+</div>
     </div>
 
     <div class="reveal mt-[56px]"><AppStoreButtons /></div>

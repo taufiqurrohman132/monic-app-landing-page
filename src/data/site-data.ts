@@ -14,108 +14,122 @@ import type {
 } from '../types/landing';
 
 export const siteMetadata: SiteMetadata = {
-  name: 'Travexa',
-  tagline: 'The Future of Travel Intelligence & Well-being',
+  name: 'Monic',
+  tagline: 'Aplikasi Pencatat Keuangan, Anggaran & Aset Harian',
   description:
-    'Don’t just book your trip—quantify it. Railtable synchronizes your itinerary with your biometrics to show the true pulse of your travel.',
+    'Catat pengeluaran dan pemasukan dalam hitungan detik, pantau total saldo Bank, E-Wallet, dan Tunai, serta atur pengingat batas anggaran otomatis bersama Monic.',
   year: 2026,
 };
 
 export const navItems: NavItem[] = [
-  { label: 'Features', href: '#features' },
-  { label: 'About Us', href: '#about' },
-  { label: 'Blog', href: '#blog' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Fitur', href: '/#features' },
+  { label: 'Tentang', href: '/#about' },
+  { label: 'Cara Kerja', href: '/#how-it-works' },
+  // { label: 'Artikel', href: '/#blog' }, // Dikomentari sementara sampai artikel tersedia
+  // { label: 'Harga', href: '/#pricing' }, // Dikomentari: Monic 100% gratis
+  { label: 'FAQ', href: '/#faq' },
+  { label: 'Unduh', href: '/#download' },
 ];
 
 export const pillFeatures: PillFeature[] = [
-  { id: 'discovery', title: 'Seamless Discovery', icon: 'discovery' },
-  { id: 'impact', title: 'Live Impact Tracking', icon: 'activity' },
-  { id: 'budget', title: 'Smart Budget Planner', icon: 'wallet' },
-  { id: 'safety', title: 'Real-time Safety Alerts', icon: 'shield-alert' },
-  { id: 'gems', title: 'Authentic Local Gems', icon: 'sparkles' },
-  { id: 'maps', title: 'Offline Maps & Guides', icon: 'map' },
+  { id: 'discovery', title: 'Catat Transaksi Cepat', icon: 'discovery' },
+  { id: 'impact', title: 'Multi-Akun & E-Wallet', icon: 'activity' },
+  { id: 'budget', title: 'Kontrol Sisa Anggaran', icon: 'wallet' },
+  { id: 'safety', title: 'Pengingat Batas 80% & 100%', icon: 'shield-alert' },
+  { id: 'gems', title: 'Wawasan & Grafik', icon: 'sparkles' },
+  { id: 'maps', title: 'Tema Gelap & 6 Warna', icon: 'map' },
 ];
 
 export const audienceTabs: AudienceTab[] = [
-  { id: 'solo', label: 'Solo Travelers' },
-  { id: 'nomads', label: 'Digital Nomads' },
-  { id: 'adventure', label: 'Adventure Seekers' },
-  { id: 'food', label: 'Food Explorers' },
-  { id: 'hikers', label: 'Hikers' },
+  { id: 'students', label: 'Mahasiswa & Anak Kos' },
+  { id: 'workers', label: 'Pekerja Kantoran' },
+  { id: 'freelancers', label: 'Freelancer' },
+  { id: 'families', label: 'Keluarga Muda' },
+  { id: 'sme', label: 'Pebisnis Kecil' },
 ];
 
 export const personaFeatures: Record<string, PersonaFeature> = {
   solo: {
     id: 'solo',
-    name: 'Solo Explorers',
-    description: 'Whether you are chasing sunsets or hitting business milestones, Railtable adapts to your unique rhythm and pace.',
-    quote: 'For those who crave deep discovery, local authenticity, and seamless safety while on the move.',
-    statValue: '94%',
-    statLabel: 'Journey Satisfaction',
-    image: 'https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1600&q=80',
+    name: 'Pencatat Harian',
+    description:
+      'Catat kopi pagi, makan siang, hingga bensin dalam hitungan detik lewat keypad nominal cepat dan kategori siap pakai.',
+    quote:
+      'Tidak ada lagi uang keluar yang terlewat—semua transaksi tercatat rapi lengkap dengan sumber dana dan catatan.',
+    statValue: '3 dtk',
+    statLabel: 'Rata-rata Catat Transaksi',
+    image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=80',
   },
   nomads: {
     id: 'nomads',
-    name: 'Digital Nomads',
-    description: 'Seamlessly shift between high-speed Wi-Fi hubs, co-working spaces, and scenic rooftop evenings.',
-    quote: 'Optimized schedules that protect deep work hours and highlight vibrant after-hours community events.',
-    statValue: '98%',
-    statLabel: 'Work-Life Travel Sync',
-    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80',
+    name: 'Multi-Dompet',
+    description:
+      'Satukan saldo dari BCA, Mandiri, GoPay, hingga uang Tunai ke dalam satu Total Saldo Gabungan yang mudah dipantau.',
+    quote:
+      'Lihat pertumbuhan aset bulan ini dalam sekejap, atau sembunyikan nominal saldo saat berada di tempat umum.',
+    statValue: '4+ Akun',
+    statLabel: 'Bank, E-Wallet & Tunai',
+    image: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1600&q=80',
   },
   family: {
     id: 'family',
-    name: 'Family Adventurers',
-    description: 'Stress-free coordination for multi-generation trips with kid-friendly paces and safety zones.',
-    quote: 'Curated itineraries that keep toddlers rested, teens engaged, and parents genuinely relaxed.',
-    statValue: '91%',
-    statLabel: 'Parent Peace of Mind',
-    image: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1600&q=80',
+    name: 'Pengatur Anggaran',
+    description:
+      'Tentukan batas anggaran per kategori seperti Belanja, Makanan & Minuman, Tagihan, dan Transportasi sesuai kebutuhan Anda.',
+    quote:
+      'Aktifkan pengingat otomatis di 80% dan 100% agar pengeluaran tetap terkendali sebelum akhir bulan.',
+    statValue: '80% / 100%',
+    statLabel: 'Pengingat Batas Otomatis',
+    image: 'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1600&q=80',
   },
   privacy: {
     id: 'privacy',
-    name: 'Fitness Travelers',
-    description: 'Pacing, recovery and elevation insights synced with your wearable on every route.',
-    quote: 'Routes that respect your training load, with recovery nudges and fuel stops placed exactly where you need them.',
-    statValue: '96%',
-    statLabel: 'Goal Completion Rate',
-    image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80',
+    name: 'Tampilan Personal',
+    description:
+      'Sesuaikan Monic dengan gaya Anda: pilih tema Terang, Gelap, atau Ikuti Sistem, lengkap dengan 6 warna aksen pilihan.',
+    quote:
+      'Atur bahasa, mata uang Rupiah (IDR), dan kategori kustom tanpa biaya tambahan sama sekali.',
+    statValue: '6 Warna',
+    statLabel: 'Aksen & Tema Kustom',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80',
   },
 };
 
 export const bentoFeatures: BentoFeature[] = [
   {
     id: 'ai-planner',
-    tag: 'AI-Powered Trip Planner',
-    title: 'Smart Advice Day and Night',
-    description: 'Smart advice day and night with AI that adapts seamlessly to your ongoing itinerary and energy levels.',
-    badge: 'Tokyo Ready',
+    tag: 'Sisa Anggaran & Smart Tip',
+    title: 'Pantau Batas Pengeluaran Secara Real-Time',
+    description:
+      'Lihat persentase anggaran yang terpakai beserta tips cerdas otomatis saat pengeluaran mulai meningkat.',
+    badge: '55% Terpakai',
     variant: 'large',
   },
   {
     id: 'safety-alerts',
-    tag: 'Proactive Safety Alerts',
-    title: 'Instant Environmental Awareness',
-    description: 'Get real-time weather, crowd levels, and safety notifications before venturing into unfamiliar territory.',
-    badge: 'Real-Time',
+    tag: 'Notifikasi Anggaran',
+    title: 'Pengingat Otomatis di 80% & 100%',
+    description:
+      'Dapatkan notifikasi tepat waktu saat kategori Makanan, Belanja, atau Transportasi mendekati batas.',
+    badge: 'Pengingat Aktif',
     variant: 'card',
   },
   {
     id: 'budget-mgmt',
-    tag: 'Smart Budget Management',
-    title: 'Spend With Absolute Clarity',
-    description: 'Set your trip limits and let Travexa optimize flights, dining, and local experiences to your wallet.',
-    badge: 'Auto Sync',
+    tag: 'Akun & Aset Terpadu',
+    title: 'Gabungkan Bank, E-Wallet & Tunai',
+    description:
+      'Kelola saldo BCA, Mandiri, GoPay, dan Tunai dalam satu layar dengan mode privasi sembunyikan saldo.',
+    badge: 'Multi-Aset',
     variant: 'card',
   },
   {
     id: 'emergency-hub',
-    tag: '24/7 Emergency Hub',
-    title: 'Always Connected to Safety',
-    description: 'One-touch local emergency dispatch, Embassy contacts, and verified medical clinic coordinates offline.',
-    badge: '1-Tap SOS',
+    tag: 'Wawasan & Statistik',
+    title: 'Distribusi Pengeluaran yang Jelas',
+    description:
+      'Pahami ke mana uang Anda mengalir lewat grafik donat interaktif, sisa anggaran, dan tingkat tabungan.',
+    badge: 'Grafik Bulanan',
     variant: 'card',
   },
 ];
@@ -123,37 +137,37 @@ export const bentoFeatures: BentoFeature[] = [
 export const travelerPhotos = [
   {
     id: '1',
-    name: 'Marcus T.',
-    role: 'Urban Explorer',
-    location: 'Florence, Italy',
-    quote: 'The AI route sync in Florence: Urban navigation feels completely seamless and effortless.',
+    name: 'Raka Pratama',
+    role: 'Product Designer',
+    location: 'Jakarta',
+    quote: 'Akhirnya bisa lihat gabungan saldo BCA, Mandiri, dan GoPay di satu layar tanpa ribet.',
     image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
     featured: true,
   },
   {
     id: '2',
-    name: 'Sarah K.',
-    role: 'Alpine Photographer',
-    location: 'Swiss Alps',
-    quote: 'Discovered hidden ridges at golden hour that aren’t mapped on regular guides.',
+    name: 'Nadia Putri',
+    role: 'Freelance Illustrator',
+    location: 'Bandung',
+    quote: 'Pengingat 80% untuk kategori Makanan & Minuman bikin uang jajan jauh lebih terkontrol.',
     image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
     featured: false,
   },
   {
     id: '3',
-    name: 'Elena & Lucas',
-    role: 'Digital Nomad Duo',
-    location: 'Kyoto, Japan',
-    quote: 'Found secluded tea houses and peaceful temple pathways with zero tourist crowds.',
+    name: 'Dimas & Ayu',
+    role: 'Keluarga Muda',
+    location: 'Surabaya',
+    quote: 'Grafik distribusi transaksi sangat membantu memantau pos Belanja dan Tagihan rumah tangga.',
     image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80',
     featured: false,
   },
   {
     id: '4',
-    name: 'Kenji Sato',
-    role: 'Culinary Explorer',
-    location: 'San Sebastian, Spain',
-    quote: 'Every pintxo bar recommendation was culinary perfection.',
+    name: 'Bagas Wijaya',
+    role: 'Mahasiswa',
+    location: 'Yogyakarta',
+    quote: 'Inputnya cepat banget dan tampilannya bersih. Ditambah lagi semuanya gratis!',
     image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80',
     featured: false,
   },
@@ -162,114 +176,115 @@ export const travelerPhotos = [
 export const testimonials: Testimonial[] = [
   {
     id: 'rev-1',
-    name: 'Marcus T',
-    handle: 'Hiker & Cyclist',
-    role: 'Hiker & Cyclist',
+    name: 'Raka Pratama',
+    handle: 'Product Designer',
+    role: 'Product Designer',
     avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=120&q=80',
-    title: 'The Solo Explorer',
+    title: 'Bersih & Cepat',
     content:
-      'Discovered breathtaking trail routes in the Alps that were completely off the grid. This app turns every journey into a personal training session.',
+      'Mencatat kopi atau makan siang cuma butuh beberapa detik. Keypad nominalnya responsif dan langsung terhubung ke sumber dana GoPay atau bank.',
     rating: 5,
-    date: 'March 13, 2014',
+    date: '12 Nov 2026',
   },
   {
     id: 'rev-2',
-    name: 'David K',
-    handle: 'Photography Pro',
-    role: 'Photography Pro',
+    name: 'Nadia Putri',
+    handle: 'Freelancer',
+    role: 'Freelancer',
     avatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=120&q=80',
-    title: 'The Solo Explorer',
+    title: 'Pengingat Sangat Membantu',
     content:
-      'The Golden Hour tracker is a game-changer. My travel photos have never looked more professional!',
+      'Fitur notifikasi 80% dan 100% di kategori Makanan & Minuman beneran ngerem pengeluaran impulsif saya tiap akhir bulan.',
     rating: 5,
-    date: 'May 12, 2019',
+    date: '18 Nov 2026',
   },
   {
     id: 'rev-3',
-    name: 'Liam W.',
-    handle: 'Backpacker',
-    role: 'Backpacker',
+    name: 'Bagas Wijaya',
+    handle: 'Mahasiswa',
+    role: 'Mahasiswa',
     avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&q=80',
-    title: 'Simply Accurate',
+    title: 'Gratis Tanpa Ribet',
     content:
-      'Fast, smart, and accurate. The only travel app I’ll ever need.',
+      'Ringan, akurat, dan tidak ada fitur penting yang dikunci paywall. Cocok banget buat anak kos.',
     rating: 5,
-    date: 'November 28, 2015',
+    date: '20 Nov 2026',
   },
   {
     id: 'rev-4',
-    name: 'Ethan H.',
-    handle: 'Tech Explorer',
-    role: 'Tech Explorer',
+    name: 'Kevin H.',
+    handle: 'Software Engineer',
+    role: 'Software Engineer',
     avatar: 'https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=120&q=80',
-    title: 'Seamless Sync',
+    title: 'Multi-Aset Rapi',
     content:
-      'The AI route sync between my laptop and phone is flawless. Makes urban exploring so much easier.',
+      'Total Saldo Gabungan dari BCA, Mandiri, GoPay, dan Tunai langsung kelihatan. Ada tombol sembunyikan saldo juga kalau lagi di tempat ramai.',
     rating: 5,
-    date: 'November 7, 2017',
+    date: '22 Nov 2026',
   },
   {
     id: 'rev-5',
-    name: 'Ryan S.',
-    handle: 'Budget Traveler',
-    role: 'Budget Traveler',
+    name: 'Sinta & Arif',
+    handle: 'Keluarga Muda',
+    role: 'Keluarga Muda',
     avatar: 'https://images.unsplash.com/photo-1628157582853-a796fa650a6a?auto=format&fit=crop&w=120&q=80',
-    title: 'No More Math',
+    title: 'Wawasan Bulanan Jelas',
     content:
-      'Planning for a family of five is usually a nightmare, but the Group Mission feature made it effortless. We tracked every expense and found kid-friendly spots instantly.',
+      'Donut chart distribusi transaksi langsung nunjukin pos mana yang paling boros. Bulan ini kami bisa naikin tingkat tabungan dengan mudah.',
     rating: 5,
-    date: 'October 24, 2018',
+    date: '24 Nov 2026',
   },
   {
     id: 'rev-6',
-    name: 'Alexander V',
-    handle: 'Global Nomad',
-    role: 'Global Nomad',
+    name: 'Fajar Nugroho',
+    handle: 'Pekerja Kantoran',
+    role: 'Pekerja Kantoran',
     avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80',
-    title: 'Peace of Mind',
+    title: 'Detail Transaksi Lengkap',
     content:
-      'The Safety Shield gave me peace of mind while navigating unfamiliar cities at night. Real-time risk alerts and offline access are features I can’t live without anymore.',
+      'Setiap transaksi bisa dikasih catatan, disalin, dibagikan, atau diubah kapan saja. Sangat praktis untuk klaim reimburse kantor.',
     rating: 5,
-    date: 'July 14, 2015',
+    date: '25 Nov 2026',
   },
   {
     id: 'rev-7',
-    name: 'Lucas F.',
-    handle: 'Fitness Athlete',
-    role: 'Fitness Athlete',
+    name: 'Clara S.',
+    handle: 'Content Creator',
+    role: 'Content Creator',
     avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80',
-    title: 'Unreal Recommendations',
+    title: 'Bisa Ganti Warna Aksen',
     content:
-      'Found secluded hot springs in Hokkaido and untouched backcountry spots that made the trip historic.',
+      'Suka banget sama pilihan tema gelap dan 6 warna aksennya—dari Biru sampai Zamrud dan Violet.',
     rating: 5,
-    date: 'June 2, 2016',
+    date: '27 Nov 2026',
   },
   {
     id: 'rev-8',
-    name: 'Oliver G',
-    handle: 'Adventure Guide',
-    role: 'Adventure Guide',
+    name: 'Hendra K.',
+    handle: 'Pemilik Usaha Kecil',
+    role: 'Pemilik Usaha Kecil',
     avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=120&q=80',
-    title: 'Authentic Discovery',
+    title: 'Anggaran Lebih Terjaga',
     content:
-      'Local insights are unmatched. It feels like having a private, deeply knowledgeable historian by your side.',
+      'Tip mingguan di beranda selalu ngingetin kalau pengeluaran makan mulai naik dibanding minggu sebelumnya.',
     rating: 5,
-    date: 'April 9, 2018',
+    date: '28 Nov 2026',
   },
   {
     id: 'rev-9',
-    name: 'Theodore J.',
-    handle: 'Tech Nomad',
-    role: 'Tech Nomad',
+    name: 'Dina M.',
+    handle: 'UI/UX Researcher',
+    role: 'UI/UX Researcher',
     avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=120&q=80',
-    title: 'Seamless Flow',
+    title: 'Navigasi Intuitif',
     content:
-      'Ultra-clean UI and remarkably low battery consumption during long transit and airport navigation days.',
+      'Lima tab utama (Beranda, Transaksi, Aset, Wawasan, Pengaturan) bikin semua fitur gampang ditemukan tanpa bingung.',
     rating: 5,
-    date: 'August 21, 2017',
+    date: '29 Nov 2026',
   },
 ];
 
+// Data pricing lama tetap dipertahankan (tidak dihapus) untuk referensi jika dibutuhkan nanti
 export const pricingPlans: PricingPlan[] = [
   {
     id: 'basic',
@@ -327,138 +342,120 @@ export const pricingPlans: PricingPlan[] = [
 export const faqItems: FaqItem[] = [
   {
     id: 'faq-1',
-    question: "Can I customize the AI's suggested routes?",
+    question: 'Apakah Monic benar-benar gratis digunakan?',
     answer:
-      'Absolutely. You can drag and drop locations, add manual stops, or tell the AI to prioritize specific interests like "fitness trails" or "budget eats."',
+      'Ya, Monic 100% gratis tanpa biaya langganan bulanan. Seluruh fitur pencatatan transaksi, multi-akun, statistik grafik donat, pengingat anggaran, hingga kustomisasi tema dapat langsung Anda nikmati.',
     defaultOpen: true,
   },
   {
     id: 'faq-2',
-    question: 'How does the AI plan my trip?',
+    question: 'Akun atau sumber dana apa saja yang bisa dicatat di Monic?',
     answer:
-      'Travexa synthesizes millions of verified local data points, weather trends, transit schedules, and your biometric rhythm to construct a balanced, fatigue-free day-by-day plan.',
+      'Anda dapat menambahkan berbagai akun Bank (seperti BCA, Mandiri), E-Wallet (seperti GoPay), maupun uang Tunai, lalu melihat Total Saldo Gabungan secara otomatis.',
   },
   {
     id: 'faq-3',
-    question: 'Can I use the app offline while traveling?',
+    question: 'Bagaimana cara kerja pengingat batas anggaran?',
     answer:
-      'Yes! With Pro and Elite plans, your entire itinerary, high-resolution vector maps, tickets, and emergency contacts are downloaded locally with full offline search and GPS tracking.',
+      'Di menu Pengaturan Notifikasi, Anda dapat mengaktifkan pengingat per kategori (Belanja, Makanan & Minuman, Tagihan & Utilitas, Transportasi) pada ambang batas 80% dan 100%.',
   },
   {
     id: 'faq-4',
-    question: 'Is the "Hidden Gem" data really authentic?',
+    question: 'Bisakah saya menyembunyikan saldo saat membuka aplikasi di tempat umum?',
     answer:
-      'Every recommended hidden gem undergoes double verification: verified geo-tag filtering to remove tourist traps, plus confirmation from our on-ground community of verified resident contributors.',
+      'Bisa. Pada kartu Total Saldo di Beranda maupun halaman Akun, tersedia ikon mata untuk menyembunyikan atau menampilkan nominal saldo secara instan.',
   },
   {
     id: 'faq-5',
-    question: 'How accurate are the weather and safety alerts?',
+    question: 'Apakah kategori dan tampilan aplikasinya bisa disesuaikan?',
     answer:
-      'Our radar integration taps into hyperlocal meteorological services and official governmental safety feeds, refreshing every 90 seconds to alert you before bad weather strikes.',
+      'Tentu. Anda dapat mengelola kategori transaksi sendiri serta memilih mode Terang, Gelap, atau Ikuti Sistem bersama 6 pilihan warna aksen (Biru, Zamrud, Violet, Koral, Toska, Amber).',
   },
   {
     id: 'faq-6',
-    question: 'Can I share my trip journal with friends?',
+    question: 'Apa saja yang bisa dilakukan di halaman Detail Transaksi?',
     answer:
-      'Yes, you can generate private shared links, export visual travel maps, or invite friends to edit and vote on activities collaboratively.',
-  },
-  {
-    id: 'faq-7',
-    question: 'What exactly is the "Safety Shield" feature?',
-    answer:
-      'Safety Shield provides an emergency beacon with 1-tap SOS coordinates sent to loved ones, automated check-in timers when exploring alone, and instant routing to the closest verified hospital or embassy.',
-  },
-  {
-    id: 'faq-8',
-    question: 'How do I access the "Golden Hour" tracker?',
-    answer:
-      'The Golden Hour tool is built right into your daily view, pinpointing precise blue hour, golden hour, and twilight minutes calculated by your exact GPS elevation and horizon angle.',
-  },
-  {
-    id: 'faq-9',
-    question: 'Does the app support group currency conversion?',
-    answer:
-      'Yes! Travexa provides live foreign exchange calculation and automated group expense splitting with receipt scanning, working seamlessly even while offline.',
+      'Anda dapat melihat tanggal & waktu, kategori, sumber dana, serta catatan transaksi, lalu langsung melakukan aksi Ubah, Salin, Bagikan, atau Hapus.',
   },
 ];
 
 export const howItWorksSteps: HowItWorksStep[] = [
   {
     number: 1,
-    title: 'Explore New Vibes',
-    badge: '1. Explore New Vibes',
+    title: 'Tambahkan Akun & Saldo',
+    badge: '1. Tambah Akun & Saldo',
     description:
-      'Select travel styles tailored to your unique personal needs.',
-    details: ['Select mood & pace', 'Curated authentic routes', 'Smart hotel suggestions'],
+      'Masukkan akun Bank, E-Wallet, atau Tunai Anda untuk melihat total saldo gabungan secara menyeluruh.',
+    details: ['Dukung BCA, Mandiri, GoPay & Tunai', 'Mode privasi sembunyikan saldo', 'Pantau pertumbuhan aset bulanan'],
   },
   {
     number: 2,
-    title: 'Intelligent Booking Hub',
-    badge: '2. Intelligent Booking Hub',
+    title: 'Catat Transaksi Sekejap',
+    badge: '2. Catat Transaksi',
     description:
-      'Manage all your reservations in one streamlined, optimized pipeline.',
-    details: ['Unified reservations', 'Automatic price re-booking', 'Boarding pass wallet'],
+      'Tekan tombol + untuk mencatat pengeluaran atau pemasukan lengkap dengan kategori dan sumber dana.',
+    details: ['Keypad nominal cepat', 'Ubah, salin & bagikan detail', 'Catatan transaksi fleksibel'],
   },
   {
     number: 3,
-    title: 'Real-Time Smart Alerts',
-    badge: '3. Real-Time Smart Alerts',
+    title: 'Pantau Wawasan & Batas',
+    badge: '3. Pantau Wawasan',
     description:
-      'Command your path with instant flight, weather, and safety updates.',
-    details: ['Hyperlocal weather radar', 'Gate & delay updates', 'Fatigue-aware adjustments'],
+      'Lihat distribusi pengeluaran lewat grafik donat dan atur pengingat otomatis di 80% serta 100% untuk tiap kategori.',
+    details: ['Grafik donat distribusi transaksi', 'Pengingat anggaran per kategori', 'Ringkasan sisa anggaran & tingkat tabungan'],
   },
 ];
 
 export const blogPosts: BlogPost[] = [
   {
     id: 'post-1',
-    category: 'Safety First',
-    title: 'The Insider’s Guide to Finding Luxury Budget Retreats',
-    date: 'May 22, 2025',
-    readTime: '4 Min to read',
-    image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
+    category: 'Anggaran',
+    title: 'Cara Mengatur Pos Pengeluaran Bulanan dengan Aturan 80/20',
+    date: '22 Nov 2026',
+    readTime: '4 Menit baca',
+    image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80',
     href: '#',
   },
   {
     id: 'post-2',
-    category: 'Community',
-    title: 'The Best Time to Visit Top Global Destinations.',
-    date: 'May 22, 2025',
-    readTime: '6 Min to read',
-    image: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80',
+    category: 'Tips Hemat',
+    title: 'Kebiasaan Kecil Mencatat Pengeluaran Harian yang Bikin Tabungan Naik',
+    date: '25 Nov 2026',
+    readTime: '5 Menit baca',
+    image: 'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=800&q=80',
     href: '#',
   },
   {
     id: 'post-3',
-    category: 'Hidden Gems',
-    title: 'Preparing Your Child for Their First Camp Adventure',
-    date: 'May 22, 2025',
-    readTime: '4 Min to read',
-    image: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=80',
+    category: 'Panduan Monic',
+    title: 'Memaksimalkan Pengingat Batas 80% & 100% agar Tidak Overbudget',
+    date: '28 Nov 2026',
+    readTime: '4 Menit baca',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
     href: '#',
   },
 ];
 
 export const footerLinks: FooterLinkGroup[] = [
   {
-    title: 'Pages',
+    title: 'Halaman',
     links: [
-      { label: 'Home', href: '#' },
-      { label: 'Features', href: '#features' },
-      { label: 'About Us', href: '#about' },
-      { label: 'Pricing', href: '#pricing' },
-      { label: 'Blog', href: '#blog' },
-      { label: 'Contact', href: '#contact' },
+      { label: 'Beranda', href: '/' },
+      { label: 'Fitur', href: '/#features' },
+      { label: 'Tentang', href: '/#about' },
+      // { label: 'Harga', href: '/#pricing' }, // Dikomentari: Monic 100% gratis
+      // { label: 'Artikel', href: '/#blog' }, // Dikomentari sementara sampai artikel tersedia
+      { label: 'FAQ', href: '/#faq' },
     ],
   },
   {
-    title: 'Utility',
+    title: 'Informasi',
     links: [
-      { label: 'Style Guide', href: '#' },
-      { label: '404 Page', href: '#' },
-      { label: 'Change Log', href: '#' },
-      { label: 'Privacy Policy', href: '#' },
-      { label: 'Terms & Conditions', href: '#' },
+      { label: 'Cara Kerja', href: '/#how-it-works' },
+      // { label: 'Testimoni', href: '/#testimonials' }, // Dikomentari sementara sampai ada ulasan asli
+      { label: 'Unduh Aplikasi', href: '/#download' },
+      { label: 'Kebijakan Privasi', href: '/kebijakan-privasi' },
+      { label: 'Syarat & Ketentuan', href: '/syarat-ketentuan' },
     ],
   },
 ];

@@ -13,7 +13,7 @@ const fmt = (n: number) => (n === 0 ? '$0' : `$${n.toFixed(2)}`);
 
 <section id="pricing" class="px-5 pt-[120px]">
   <div class="panel-soft relative mx-auto max-w-[1080px] overflow-hidden rounded-[30px] px-[18px] pb-[44px] pt-[60px] sm:px-[42px]">
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-70 [background-image:radial-gradient(#dfe6ee_1px,transparent_1px)] [background-size:12px_12px] [mask-image:linear-gradient(180deg,#000,transparent)]" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-75 [background-image:radial-gradient(#d5e2f7_1px,transparent_1px)] [background-size:12px_12px] [mask-image:linear-gradient(180deg,#000,transparent)]" aria-hidden="true"></div>
 
     <div class="reveal relative">
       <SectionHeading
@@ -36,35 +36,35 @@ const fmt = (n: number) => (n === 0 ? '$0' : `$${n.toFixed(2)}`);
     <!-- Kartu harga -->
     <div class="reveal relative mt-[44px] grid grid-cols-1 gap-[22px] md:grid-cols-3">
       {pricingPlans.map((plan) => (
-        <div class="flex flex-col overflow-hidden rounded-[22px] border border-[#ebebeb] bg-[#f7f7f7] shadow-[0_10px_30px_-22px_rgba(40,90,160,0.4)]">
+        <div class="flex flex-col overflow-hidden rounded-[22px] border border-[#e3ebf8] bg-[#f5f8ff] shadow-[0_10px_30px_-22px_rgba(0,68,235,0.35)]">
           <!-- Bagian atas -->
           <div class="px-[22px] pb-[22px] pt-[22px]">
             <div class="flex items-start justify-between">
-              <svg class="h-[34px] w-[34px] text-[#2b2b2b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true" set:html={planIcons[plan.id]} />
+              <svg class="h-[34px] w-[34px] text-[#0044eb]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true" set:html={planIcons[plan.id]} />
               <p class="flex items-baseline gap-[4px]">
                 <span class="plan-price text-[24px] font-medium tracking-[-0.03em]" data-monthly={plan.monthlyPrice} data-yearly={plan.annualPrice}>{fmt(plan.monthlyPrice)}</span>
-                <span class="plan-period text-[12px] text-[#777]">/ Per Month</span>
+                <span class="plan-period text-[12px] text-mute">/ Per Month</span>
               </p>
             </div>
             <div class="mt-[26px] flex items-center gap-[8px]">
               <h3 class="text-[17px] font-medium tracking-[-0.02em]">{plan.name}</h3>
-              {plan.popular && <span class="rounded-full bg-[linear-gradient(180deg,#4a9bf0,#2f76d6)] px-[11px] py-[4px] text-[11.5px] font-medium text-white">Most Popular</span>}
+              {plan.popular && <span class="rounded-full bg-[linear-gradient(180deg,#1a66ff,#0044eb)] px-[11px] py-[4px] text-[11.5px] font-medium text-white">Most Popular</span>}
             </div>
-            <p class="mt-[8px] text-[14px] text-[#777]">{plan.description}</p>
+            <p class="mt-[8px] text-[14px] text-body">{plan.description}</p>
           </div>
 
           <!-- Panel putih: fitur + CTA -->
-          <div class="flex flex-1 flex-col rounded-t-[20px] bg-white px-[22px] pb-[22px] pt-[22px] shadow-[0_-6px_20px_-18px_rgba(0,0,0,0.3)]">
+          <div class="flex flex-1 flex-col rounded-t-[20px] bg-white px-[22px] pb-[22px] pt-[22px] shadow-[0_-6px_20px_-18px_rgba(0,68,235,0.22)]">
             <p class="text-[15px] font-medium tracking-[-0.01em]">Features Included:</p>
             <ul class="mt-[10px] flex-1">
               {plan.features.map((feat) => (
-                <li class="flex items-start gap-[10px] border-b border-[#eeeeee] py-[13px] text-[15px] leading-[22px] tracking-[-0.01em] text-[#222] last:border-b-0">
-                  <svg class="mt-[3px] h-[13px] w-[13px] shrink-0 text-[#3b82d6]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 8.500l3 3 6-7" /></svg>
+                <li class="flex items-start gap-[10px] border-b border-[#edf2fb] py-[13px] text-[15px] leading-[22px] tracking-[-0.01em] text-ink last:border-b-0">
+                  <svg class="mt-[3px] h-[13px] w-[13px] shrink-0 text-[#0048ff]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 8.500l3 3 6-7" /></svg>
                   <span>{feat}</span>
                 </li>
               ))}
             </ul>
-            <a href="#download" class={`mt-[26px] inline-flex h-[44px] items-center justify-center rounded-full text-[15px] font-medium transition-transform hover:-translate-y-0.5 ${plan.popular ? 'btn-dark' : 'btn-light !text-[#3b82d6]'}`}>Get Started</a>
+            <a href="#download" class={`mt-[26px] inline-flex h-[44px] items-center justify-center rounded-full text-[15px] font-medium ${plan.popular ? 'btn-dark' : 'btn-light !text-[#0044eb]'}`}>Get Started</a>
           </div>
         </div>
       ))}

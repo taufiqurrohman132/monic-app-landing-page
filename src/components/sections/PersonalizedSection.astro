@@ -3,32 +3,32 @@ import { personaFeatures } from '../../data/site-data';
 import SectionHeading from '../ui/SectionHeading.astro';
 
 const tabs = [
-  { id: 'solo', label: 'Solo Explorers' },
-  { id: 'nomads', label: 'Digital Nomads' },
-  { id: 'family', label: 'Family Adventurers' },
-  { id: 'privacy', label: 'Fitness Travelers' },
+  { id: 'solo', label: 'Pencatat Harian' },
+  { id: 'nomads', label: 'Multi-Dompet' },
+  { id: 'family', label: 'Pengatur Anggaran' },
+  { id: 'privacy', label: 'Tampilan Personal' },
 ];
 const initialPersona = personaFeatures['solo'];
 ---
 
-<section class="px-5 pt-[154px]">
+<section id="about" class="px-5 pt-[154px]">
   <div class="panel-soft relative mx-auto max-w-[1080px] overflow-hidden rounded-[30px] px-[18px] pb-[42px] pt-[60px] sm:px-[52px]">
     <!-- Pola titik halus -->
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-70 [background-image:radial-gradient(#dfe6ee_1px,transparent_1px)] [background-size:12px_12px] [mask-image:linear-gradient(180deg,#000,transparent)]" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-75 [background-image:radial-gradient(#d5e2f7_1px,transparent_1px)] [background-size:12px_12px] [mask-image:linear-gradient(180deg,#000,transparent)]" aria-hidden="true"></div>
 
     <div class="reveal relative">
       <SectionHeading
-        tag="Built for Every Explorer"
-        title={'Personalized Intelligence<br class="hidden md:block" /> for <span>the Way You Travel.</span>'}
-        description="Whether you are chasing sunsets or hitting business milestones, Railtable adapts to your unique rhythm and pace."
+        tag="Disesuaikan Untuk Anda"
+        title={'Pengalaman Keuangan<br class="hidden md:block" /> yang Mengikuti <span>Ritme Hidup Anda.</span>'}
+        description="Mulai dari mencatat pengeluaran harian hingga menjaga batas anggaran bulanan, Monic beradaptasi dengan gaya pengelolaan uang Anda."
         descClass="max-w-[470px]"
       />
     </div>
 
     <!-- Tab dengan indikator geser -->
     <div class="reveal relative mt-[36px] flex justify-center">
-      <div id="persona-tab-container" class="relative inline-flex max-w-full flex-wrap items-center gap-[2px] rounded-full border border-[#e3e3e3] bg-white/80 p-[5px]">
-        <div id="persona-tab-indicator" class="absolute bottom-[5px] top-[5px] rounded-full bg-[linear-gradient(180deg,#76acea,#5d95d2)] shadow-[0_6px_12px_-6px_rgba(60,120,200,.7)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"></div>
+      <div id="persona-tab-container" class="relative inline-flex max-w-full flex-wrap items-center gap-[2px] rounded-full border border-[#dce6f7] bg-white/85 p-[5px]">
+        <div id="persona-tab-indicator" class="absolute bottom-[5px] top-[5px] rounded-full bg-[linear-gradient(180deg,#1a66ff_0%,#0044eb_100%)] shadow-[0_8px_16px_-6px_rgba(0,68,235,0.65)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"></div>
         {tabs.map((tab, idx) => (
           <button
             class={`persona-tab relative z-10 h-[42px] cursor-pointer rounded-full px-[22px] text-[14px] font-medium tracking-[-0.01em] transition-colors duration-200 ${idx === 0 ? 'text-white' : 'text-ink'}`}
@@ -45,7 +45,7 @@ const initialPersona = personaFeatures['solo'];
       <img
         id="persona-image"
         src={initialPersona.image}
-        alt="Traveler exploring wilderness"
+        alt="Ilustrasi pengelolaan keuangan pribadi dengan Monic"
         class="absolute inset-0 h-full w-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-[1.03]"
       />
       <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.05)_30%,rgba(0,0,0,0.62)_100%),linear-gradient(90deg,rgba(0,0,0,0.35),transparent_60%)]"></div>

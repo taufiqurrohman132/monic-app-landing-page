@@ -21,15 +21,15 @@ const {
 
 // Pill dengan gradien + bayangan seperti desain (tombol gelap & tombol biru muda)
 const baseStyles =
-  'inline-flex items-center justify-center font-medium whitespace-nowrap rounded-full cursor-pointer text-center transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2';
+  "group relative overflow-hidden inline-flex items-center justify-center font-medium whitespace-nowrap rounded-full cursor-pointer text-center transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 before:content-[''] before:pointer-events-none before:absolute before:inset-0 before:-translate-x-full before:bg-gradient-to-r before:from-transparent before:to-transparent before:transition-transform before:duration-700 before:ease-out group-hover:before:translate-x-full group-focus-visible:before:translate-x-full";
 
 const variants = {
-  primary: 'btn-dark',
-  dark: 'btn-dark',
-  secondary: 'btn-light',
-  light: 'btn-light',
-  outline: 'btn-light',
-  ghost: 'bg-transparent text-ink hover:bg-black/5',
+  primary: 'btn-dark before:via-white/30',
+  dark: 'btn-dark before:via-white/30',
+  secondary: 'btn-light before:via-brand/15',
+  light: 'btn-light before:via-brand/15',
+  outline: 'btn-light before:via-brand/15',
+  ghost: 'bg-transparent text-ink hover:bg-black/5 before:via-brand/15',
 };
 
 const sizes = {

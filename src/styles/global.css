@@ -4,12 +4,12 @@
 @theme {
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-phone: 'Plus Jakarta Sans', 'Inter', sans-serif;
-  --color-ink: #111111;
-  --color-mute: #7a7a7a;
-  --color-body: #777777;
-  --color-dark: #201f24;
-  --color-brand: #5d95d2;
-  --color-line: #ececec;
+  --color-ink: #0f172a;
+  --color-mute: #64748b;
+  --color-body: #5b667a;
+  --color-dark: #0038d8;
+  --color-brand: #0048ff;
+  --color-line: #e3ebf8;
   --animate-marquee: marquee 38s linear infinite;
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -33,23 +33,29 @@
 
 /* ───────── Tombol (pill) ───────── */
 @layer components {
+  .btn-dark,
+  .btn-light {
+    @apply relative overflow-hidden before:content-[''] before:pointer-events-none before:absolute before:inset-0 before:-translate-x-full before:bg-gradient-to-r before:from-transparent before:to-transparent before:transition-transform before:duration-700 before:ease-out hover:before:translate-x-full focus-visible:before:translate-x-full;
+  }
   .btn-dark {
-    background: linear-gradient(180deg, #38373d 0%, #201f24 100%);
+    background: linear-gradient(180deg, #1a66ff 0%, #0044eb 55%, #0031b8 100%);
     color: #fff;
-    box-shadow: 0 10px 16px -8px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.16);
+    box-shadow: 0 12px 24px -10px rgba(0, 68, 235, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    @apply before:via-white/30;
   }
   .btn-light {
-    background: linear-gradient(180deg, #ffffff 0%, #dcebfc 100%);
-    color: #17171a;
-    box-shadow: 0 8px 16px -8px rgba(80,140,215,.55), inset 0 0 0 1px rgba(255,255,255,.95);
+    background: linear-gradient(180deg, #ffffff 0%, #e8f0ff 100%);
+    color: #0b2559;
+    box-shadow: 0 8px 18px -8px rgba(0, 72, 255, 0.28), inset 0 0 0 1px rgba(0, 72, 255, 0.14);
+    @apply before:via-brand/15;
   }
   .tag-pill {
     display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px;
-    border-radius: 9999px; background: #f3f3f3; font-size: 12.5px; font-weight: 500; color: #222;
+    border-radius: 9999px; background: #eef4ff; border: 1px solid #dce7fe; font-size: 12.5px; font-weight: 500; color: #0f2a66;
   }
   .panel-soft {
-    border: 1px solid #ececec;
-    background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 55%, #e9f3ff 100%);
+    border: 1px solid #e2ebfa;
+    background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 55%, #e8f1ff 100%);
   }
   .sky-fade { mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); }
 }
@@ -158,7 +164,7 @@
 
 .spotlight-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 20px 40px -15px rgba(0, 68, 235, 0.14);
 }
 
 /* Button Ripple & Shine Effect */
@@ -187,4 +193,11 @@
 .btn-shine:hover::after {
   left: 140%;
   transition: left 0.75s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-dark::before,
+  .btn-light::before {
+    transition: none;
+  }
 }

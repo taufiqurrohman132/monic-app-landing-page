@@ -1,9 +1,8 @@
 ---
 import SectionHeading from '../ui/SectionHeading.astro';
-import PhoneMockup from '../ui/PhoneMockup.astro';
 
-const week = ['T', 'W', 'T', 'F', 'S', 'S', 'M'];
-const dates = [14, 15, 16, 17, 18, 19, 20];
+const week = ['S', 'S', 'R', 'K', 'J', 'S', 'M'];
+const dates = [25, 26, 27, 28, 29, 30, 1];
 ---
 
 <section class="px-5 pt-[170px]">
@@ -11,78 +10,84 @@ const dates = [14, 15, 16, 17, 18, 19, 20];
     <!-- Header: judul kiri, deskripsi kanan -->
     <div class="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <SectionHeading
-        tag="Our Features"
-        title={'Everything You Need for<br class="hidden md:block" /> a <span>Smarter Journey.</span>'}
+        tag="Fitur Utama"
+        title={'Semua yang Anda Butuhkan untuk<br class="hidden md:block" /> <span>Keuangan Lebih Sehat.</span>'}
         align="left"
       />
       <p class="max-w-[440px] pb-[4px] text-[16.5px] leading-[28px] text-body md:mr-[2px]">
-        Railtable brings together AI-driven intelligence, real-time health tracking, and local expertise to make your travel seamless, safe, and unforgettable.
+        Monic menyatukan pencatatan transaksi cepat, pemantauan saldo multi-akun, dan pengingat anggaran otomatis dalam satu aplikasi ringan.
       </p>
     </div>
 
     <!-- Bento grid: 351 | 707, gap 22 -->
     <div class="mt-[56px] grid grid-cols-1 gap-[22px] lg:grid-cols-[351px_1fr]">
-      <!-- Card 1: AI-Powered Trip Planner -->
-      <article class="reveal relative h-[557px] overflow-hidden rounded-[26px] bg-[linear-gradient(180deg,#2a67b8_0%,#3f86d4_45%,#79b4ea_100%)] p-[26px] text-white">
-        <h3 class="text-[20px] font-medium leading-[1.3] tracking-[-0.03em]">AI-Powered Trip Planner</h3>
-        <p class="mt-[14px] max-w-[270px] text-[14px] leading-[24px] text-white/85">Share your vibe and let AI craft a personalized itinerary in seconds.</p>
+      <!-- Card 1: Dashboard & Sisa Anggaran -->
+      <article class="reveal relative h-[557px] overflow-hidden rounded-[26px] bg-[linear-gradient(180deg,#0037d8_0%,#0052ff_52%,#4c8dff_100%)] p-[26px] text-white shadow-[0_18px_40px_-24px_rgba(0,68,235,0.55)]">
+        <h3 class="text-[20px] font-medium leading-[1.3] tracking-[-0.03em]">Ringkasan Saldo &amp; Anggaran</h3>
+        <p class="mt-[14px] max-w-[270px] text-[14px] leading-[24px] text-white/85">Pantau total saldo, pemasukan, pengeluaran, dan sisa anggaran langsung di beranda.</p>
         <div class="absolute left-1/2 top-[150px] w-[268px] -translate-x-1/2">
-          <PhoneMockup variant="tokyo" />
+          <img
+            src={encodeURI('/image/screen/iMockup - iPhone 15 Pro Max (11).png')}
+            alt="Tampilan Dashboard aplikasi Monic"
+            class="block h-auto w-full select-none"
+            draggable="false"
+            loading="lazy"
+          />
         </div>
-        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[60px] bg-gradient-to-t from-[#2a67b8]/55 to-transparent"></div>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[60px] bg-gradient-to-t from-[#0037d8]/55 to-transparent"></div>
       </article>
 
       <div class="flex flex-col gap-[22px]">
-        <!-- Card 2: Proactive Safety Alerts (gelap, hujan) -->
-        <article class="reveal relative h-[192px] overflow-hidden rounded-[26px] bg-[linear-gradient(135deg,#14171b_0%,#2b3037_55%,#454b54_100%)] p-[26px] text-white">
-          <div class="pointer-events-none absolute inset-0 opacity-30 [background-image:repeating-linear-gradient(105deg,rgba(255,255,255,.18)_0_1px,transparent_1px_9px)]" aria-hidden="true"></div>
+        <!-- Card 2: Pengingat Batas Anggaran (midnight navy) -->
+        <article class="reveal relative h-[192px] overflow-hidden rounded-[26px] bg-[linear-gradient(135deg,#0a1633_0%,#102554_55%,#19387a_100%)] p-[26px] text-white">
+          <div class="pointer-events-none absolute inset-0 opacity-25 [background-image:repeating-linear-gradient(105deg,rgba(147,197,253,.22)_0_1px,transparent_1px_9px)]" aria-hidden="true"></div>
           <div class="relative max-w-[300px]">
-            <h3 class="text-[20px] font-medium leading-[1.3] tracking-[-0.03em]">Proactive Safety Alerts</h3>
-            <p class="mt-[14px] text-[14px] leading-[24px] text-white/85">Get real-time weather and safety alerts to keep your journey safe.</p>
+            <h3 class="text-[20px] font-medium leading-[1.3] tracking-[-0.03em]">Pengingat Batas 80% &amp; 100%</h3>
+            <p class="mt-[14px] text-[14px] leading-[24px] text-white/85">Terima notifikasi otomatis sebelum pengeluaran kategori melampaui batas.</p>
           </div>
           <!-- Notifikasi miring -->
           <div class="absolute right-[-48px] top-[6px] hidden w-[310px] sm:block">
-            <div class="ml-[34px] flex -rotate-[7deg] items-start gap-[10px] rounded-[14px] bg-[#2a2d33]/90 p-[11px] shadow-xl ring-1 ring-white/10">
-              <span class="mt-[2px] flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-[#e8d7bd] text-[11px]">🌀</span>
-              <span class="text-[11.5px] leading-[1.35]"><b class="block font-medium">Okinawa Typhoon Alert</b><span class="text-white/70">Typhoon warning for Okinawa. Stay indoors.</span></span>
+            <div class="ml-[34px] flex -rotate-[7deg] items-start gap-[10px] rounded-[14px] bg-[#162b5c]/90 p-[11px] shadow-xl ring-1 ring-white/15">
+              <span class="mt-[2px] flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-[#dce7fe] text-[11px]">🔔</span>
+              <span class="text-[11.5px] leading-[1.35]"><b class="block font-medium">Makanan &amp; Minuman (80%)</b><span class="text-white/75">Pengeluaran minggu ini mulai mendekati batas.</span></span>
             </div>
             <div class="-mt-[2px] flex -rotate-[7deg] items-start gap-[10px] rounded-[14px] bg-white p-[11px] text-ink shadow-xl">
-              <span class="mt-[2px] flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-[#f9d749] text-[11px]">✈</span>
-              <span class="text-[12px] leading-[1.35]"><b class="block font-medium">Sapporo Flight Prices</b><span class="text-[#777]">Flights to Sapporo have decreased by 15%.</span></span>
+              <span class="mt-[2px] flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-[#eef4ff] text-[11px] text-[#0048ff]">✓</span>
+              <span class="text-[12px] leading-[1.35]"><b class="block font-medium">Sisa Anggaran Aman</b><span class="text-body">Rp 2.674.000 tersisa untuk bulan ini.</span></span>
             </div>
           </div>
         </article>
 
         <div class="grid grid-cols-1 gap-[22px] sm:grid-cols-[343px_1fr]">
-          <!-- Card 3: Smart Budget Management (rumput) -->
-          <article class="reveal relative h-[342px] overflow-hidden rounded-[26px] bg-[linear-gradient(180deg,#1b2f1a_0%,#2b5524_55%,#3b7a2c_100%)] p-[26px] text-white">
-            <h3 class="text-[20px] font-medium leading-[1.3] tracking-[-0.03em]">Smart Budget Management</h3>
-            <p class="mt-[14px] max-w-[290px] text-[14px] leading-[24px] text-white/85">Set your limit and let Travexa optimize trips to fit your wallet perfectly.</p>
+          <!-- Card 3: Catat Transaksi Cepat (cobalt-indigo) -->
+          <article class="reveal relative h-[342px] overflow-hidden rounded-[26px] bg-[linear-gradient(180deg,#071d49_0%,#0d337a_55%,#1649a8_100%)] p-[26px] text-white">
+            <h3 class="text-[20px] font-medium leading-[1.3] tracking-[-0.03em]">Catat Transaksi Sekejap</h3>
+            <p class="mt-[14px] max-w-[290px] text-[14px] leading-[24px] text-white/85">Atur tanggal, kategori, dan nominal pengeluaran atau pemasukan tanpa ribet.</p>
             <div class="absolute inset-x-[24px] top-[134px] rounded-t-[20px] bg-white p-[18px] text-ink shadow-xl">
-              <div class="flex items-baseline justify-between"><b class="text-[15px] font-medium tracking-[-0.02em]">Date &amp; Budget</b><span class="text-[11.5px] font-medium text-[#2f7de1]">Save</span></div>
+              <div class="flex items-baseline justify-between"><b class="text-[15px] font-medium tracking-[-0.02em]">Tanggal &amp; Nominal</b><span class="text-[11.5px] font-medium text-[#0048ff]">Simpan</span></div>
               <div class="mt-[12px] grid grid-cols-7 gap-y-[8px] text-center text-[11.5px]">
-                {week.map((d) => <span class="text-[#555]">{d}</span>)}
+                {week.map((d) => <span class="text-mute">{d}</span>)}
                 {dates.map((n, i) => (
-                  <span class={`mx-auto flex h-[26px] w-[26px] items-center justify-center rounded-full ${i === 0 ? 'bg-[#2f7de1] font-medium text-white' : i < 3 ? 'bg-[#e4effc]' : 'bg-[#eee]'}`}>{n}</span>
+                  <span class={`mx-auto flex h-[26px] w-[26px] items-center justify-center rounded-full ${i === 4 ? 'bg-[#0048ff] font-medium text-white' : i > 1 && i < 5 ? 'bg-[#eef4ff] text-[#0f2a66]' : 'bg-[#f1f5f9]'}`}>{n}</span>
                 ))}
               </div>
-              <p class="mt-[14px] text-[11.5px] font-medium">Amount</p>
-              <div class="mt-[6px] rounded-[10px] border border-[#e3e3e3] px-[12px] py-[9px] text-[12px] text-[#444]">$1,100.00</div>
+              <p class="mt-[14px] text-[11.5px] font-medium">Jumlah (Keluar)</p>
+              <div class="mt-[6px] rounded-[10px] border border-[#e3ebf8] px-[12px] py-[9px] text-[12px] text-ink">Rp 45.000</div>
             </div>
           </article>
 
-          <!-- Card 4: Proactive Safety Alerts (langit & rumput) -->
-          <article class="reveal relative h-[342px] overflow-hidden rounded-[26px] bg-[linear-gradient(180deg,#1584c4_0%,#4aa6dc_48%,#3f8a34_72%,#2f6d27_100%)] p-[26px] text-white">
-            <h3 class="text-[20px] font-medium leading-[1.3] tracking-[-0.03em]">Proactive Safety Alerts</h3>
-            <p class="mt-[14px] max-w-[270px] text-[14px] leading-[24px] text-white/90">Track your activity reports and real-time exploration data effortlessly.</p>
-            <div class="absolute inset-x-[24px] top-[134px] rounded-[20px] bg-white/35 p-[8px] backdrop-blur-md ring-1 ring-white/50">
-              <p class="px-[8px] pb-[6px] pt-[2px] text-[11px] font-medium text-white">Live Trip Analytics</p>
+          <!-- Card 4: Wawasan & Multi-Aset (electric-to-sky blue) -->
+          <article class="reveal relative h-[342px] overflow-hidden rounded-[26px] bg-[linear-gradient(180deg,#0052ff_0%,#2d7aff_52%,#66a3ff_100%)] p-[26px] text-white">
+            <h3 class="text-[20px] font-medium leading-[1.3] tracking-[-0.03em]">Multi-Aset &amp; Wawasan</h3>
+            <p class="mt-[14px] max-w-[270px] text-[14px] leading-[24px] text-white/90">Gabungkan Bank, E-Wallet, dan Tunai serta pantau distribusi transaksi.</p>
+            <div class="absolute inset-x-[24px] top-[134px] rounded-[20px] bg-white/30 p-[8px] backdrop-blur-md ring-1 ring-white/50">
+              <p class="px-[8px] pb-[6px] pt-[2px] text-[11px] font-medium text-white">Ringkasan Aset &amp; Statistik</p>
               <div class="rounded-[14px] bg-white p-[14px] text-ink">
-                <p class="flex items-center gap-[8px] text-[11.5px] font-medium"><span class="flex h-[15px] w-[15px] items-center justify-center rounded-full bg-[#22a55b] text-[9px] text-white">✓</span>450 kcal Burned Today</p>
-                <p class="mt-[10px] flex items-center gap-[8px] text-[11.5px] font-medium"><span class="flex h-[15px] w-[15px] items-center justify-center rounded-full bg-[#22a55b] text-[9px] text-white">✓</span>1,000 Steps Explored</p>
-                <p class="mt-[10px] flex items-center gap-[8px] text-[11.5px] font-medium text-[#999]"><span class="flex h-[15px] w-[15px] items-center justify-center rounded-full bg-[#b8e3c9] text-[9px] text-white">✓</span>Daily Goal Reached</p>
+                <p class="flex items-center gap-[8px] text-[11.5px] font-medium"><span class="flex h-[15px] w-[15px] items-center justify-center rounded-full bg-[#0048ff] text-[9px] text-white">✓</span>BCA &amp; Mandiri Terhubung</p>
+                <p class="mt-[10px] flex items-center gap-[8px] text-[11.5px] font-medium"><span class="flex h-[15px] w-[15px] items-center justify-center rounded-full bg-[#0048ff] text-[9px] text-white">✓</span>GoPay &amp; Tunai Tercatat</p>
+                <p class="mt-[10px] flex items-center gap-[8px] text-[11.5px] font-medium text-mute"><span class="flex h-[15px] w-[15px] items-center justify-center rounded-full bg-[#cfe0ff] text-[9px] text-white">✓</span>Distribusi Kategori Siap</p>
               </div>
-              <div class="absolute inset-x-0 bottom-[-46px] flex justify-center"><span class="btn-light inline-flex h-[34px] items-center gap-[8px] rounded-[10px] px-[14px] text-[11.5px] font-medium">▤ Details Activity Report</span></div>
+              <div class="absolute inset-x-0 bottom-[-46px] flex justify-center"><span class="btn-light inline-flex h-[34px] items-center gap-[8px] rounded-[10px] px-[14px] text-[11.5px] font-medium">▤ Lihat Detail Statistik</span></div>
             </div>
           </article>
         </div>
