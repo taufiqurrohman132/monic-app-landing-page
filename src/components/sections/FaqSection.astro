@@ -1,0 +1,65 @@
+---
+import { faqItems } from '../../data/site-data';
+import SectionHeading from '../ui/SectionHeading.astro';
+---
+
+<section id="faq" class="relative px-5 pt-[178px]">
+  <!-- Awan abu lembut di belakang bagian bawah -->
+  <div class="pointer-events-none absolute inset-x-0 bottom-[-40px] h-[420px] bg-[radial-gradient(ellipse_at_50%_60%,#f0f0f0_0%,rgba(240,240,240,0)_70%)] [mask-image:linear-gradient(180deg,transparent,#000_45%,transparent)]" aria-hidden="true"></div>
+
+  <div class="relative mx-auto grid max-w-[1080px] grid-cols-1 gap-12 lg:grid-cols-[1fr_540px] lg:gap-[100px]">
+    <!-- Kolom kiri -->
+    <div class="reveal lg:pt-[75px]">
+      <SectionHeading
+        tag="FAQ"
+        title={'Common Questions,<br /> <span>Quick Answers.</span>'}
+        description="Everything you need to know about planning your next adventure with our AI."
+        align="left"
+        descClass="max-w-[345px]"
+      />
+
+      <!-- Kartu kontak dengan langit -->
+      <div class="relative mt-[88px] h-[279px] w-full max-w-[401px] overflow-hidden rounded-[26px] border border-[#e8e8e8] bg-[linear-gradient(180deg,#8dbdf0_0%,#b9d6f3_30%,#e8f1fb_58%,#fbfcfe_85%)] p-[33px] shadow-[0_18px_40px_-30px_rgba(60,120,200,.6)]">
+        <div class="pointer-events-none absolute inset-x-0 top-[60px] h-[90px] bg-[radial-gradient(ellipse_at_30%_50%,rgba(255,255,255,.75),transparent_65%)]" aria-hidden="true"></div>
+        <h3 class="relative text-[clamp(26px,2.3vw,33px)] font-medium leading-[1.2] tracking-[-0.04em]">Get More Question?</h3>
+        <p class="relative mt-[6px] text-[14px] text-[#666]">Contact Us For More Information.</p>
+        <a href="#contact" class="btn-dark relative mt-[38px] inline-flex h-[47px] items-center rounded-full px-[22px] text-[15px] font-medium transition-transform hover:-translate-y-0.5">Contact Us</a>
+      </div>
+    </div>
+
+    <!-- Akordeon -->
+    <div class="reveal reveal-delay-1">
+      {faqItems.map((item) => (
+        <div class="accordion-item border-b border-[#e6e6e6]" data-open={item.defaultOpen ? 'true' : 'false'}>
+          <button type="button" class="flex w-full cursor-pointer items-center justify-between gap-6 py-[28px] text-left text-[17px] font-medium tracking-[-0.02em] focus:outline-none" aria-expanded={item.defaultOpen ? 'true' : 'false'}>
+            <span>{item.question}</span>
+            <svg class="faq-icon h-[9px] w-[9px] shrink-0 transition-transform duration-300" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M0 2.500h10L5 8.500z" /></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="pb-[24px] pr-4 text-[15px] leading-[26px] text-[#777]">{item.answer}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Satu item terbuka pada satu waktu; ikon berputar 180° saat terbuka
+  const items = Array.from(document.querySelectorAll<HTMLElement>('.accordion-item'));
+  function setOpen(item: HTMLElement, open: boolean) {
+    item.dataset.open = String(open);
+    item.querySelector('button')?.setAttribute('aria-expanded', String(open));
+    const icon = item.querySelector<SVGElement>('.faq-icon');
+    if (icon) icon.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+  }
+  items.forEach((item) => {
+    setOpen(item, item.dataset.open === 'true');
+    item.querySelector('button')?.addEventListener('click', () => {
+      const willOpen = item.dataset.open !== 'true';
+      items.forEach((other) => setOpen(other, other === item ? willOpen : false));
+    });
+  });
+</script>

@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* ───────── Design tokens (diukur dari desain, kanvas 1440px) ───────── */
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-phone: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --color-ink: #111111;
+  --color-mute: #7a7a7a;
+  --color-body: #777777;
+  --color-dark: #201f24;
+  --color-brand: #5d95d2;
+  --color-line: #ececec;
+  --animate-marquee: marquee 38s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: #ffffff;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ───────── Tombol (pill) ───────── */
+@layer components {
+  .btn-dark {
+    background: linear-gradient(180deg, #38373d 0%, #201f24 100%);
+    color: #fff;
+    box-shadow: 0 10px 16px -8px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.16);
+  }
+  .btn-light {
+    background: linear-gradient(180deg, #ffffff 0%, #dcebfc 100%);
+    color: #17171a;
+    box-shadow: 0 8px 16px -8px rgba(80,140,215,.55), inset 0 0 0 1px rgba(255,255,255,.95);
+  }
+  .tag-pill {
+    display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px;
+    border-radius: 9999px; background: #f3f3f3; font-size: 12.5px; font-weight: 500; color: #222;
+  }
+  .panel-soft {
+    border: 1px solid #ececec;
+    background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 55%, #e9f3ff 100%);
+  }
+  .sky-fade { mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); }
+}
+
+/* Modern Spring & Easing Curves */
+:root {
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Viewport Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s var(--ease-spring), transform 0.85s var(--ease-spring);
+  will-change: opacity, transform;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 100ms; }
+.reveal-delay-2 { transition-delay: 200ms; }
+.reveal-delay-3 { transition-delay: 300ms; }
+.reveal-delay-4 { transition-delay: 400ms; }
+
+/* Gentle Floating Keyframes */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.5deg);
+  }
+}
+
+@keyframes floatLeftPhone {
+  0%, 100% {
+    transform: translateY(32px) rotate(-12deg);
+  }
+  50% {
+    transform: translateY(18px) rotate(-10deg);
+  }
+}
+
+@keyframes floatRightPhone {
+  0%, 100% {
+    transform: translateY(32px) rotate(12deg);
+  }
+  50% {
+    transform: translateY(20px) rotate(10deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-left {
+  animation: floatLeftPhone 6.5s ease-in-out infinite;
+}
+
+.animate-float-right {
+  animation: floatRightPhone 7s ease-in-out infinite 0.8s;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 8s ease-in-out infinite;
+}
+
+/* Smooth Accordion */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s var(--ease-spring), opacity 0.3s ease;
+  opacity: 0;
+}
+
+.accordion-item[data-open="true"] .accordion-content {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Card Spotlight Hover Effect */
+.spotlight-card {
+  position: relative;
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-spring), border-color 0.3s ease;
+}
+
+.spotlight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
+}
+
+/* Button Ripple & Shine Effect */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  transform: rotate(25deg);
+  transition: none;
+}
+
+.btn-shine:hover::after {
+  left: 140%;
+  transition: left 0.75s ease-in-out;
+}

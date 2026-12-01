@@ -1,11 +1,55 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Navbar from '../components/sections/Navbar.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import LifestyleSection from '../components/sections/LifestyleSection.astro';
+import FeatureGridSection from '../components/sections/FeatureGridSection.astro';
+import PersonalizedSection from '../components/sections/PersonalizedSection.astro';
+import TestimonialsSection from '../components/sections/TestimonialsSection.astro';
+import PricingSection from '../components/sections/PricingSection.astro';
+import FaqSection from '../components/sections/FaqSection.astro';
+import HowItWorksSection from '../components/sections/HowItWorksSection.astro';
+import BlogSection from '../components/sections/BlogSection.astro';
+import DownloadCtaSection from '../components/sections/DownloadCtaSection.astro';
+import Footer from '../components/sections/Footer.astro';
 ---
 
 <Layout>
-	<Welcome />
+  <!-- Global Top Header / Navbar -->
+  <Navbar />
+
+  <main>
+    <!-- Section 1: Hero with 3 Phone Mockups & Top Notch Features Pills -->
+    <HeroSection />
+
+    <!-- Section 2: Lifestyle & Multi-audience 3-Phone Showcase -->
+    <LifestyleSection />
+
+    <!-- Section 3: Bento Feature Grid ("Everything You Need for a Smarter Journey") -->
+    <FeatureGridSection />
+
+    <!-- Section 4: Personalized Intelligence & Deep Discovery Rainforest Explorer -->
+    <PersonalizedSection />
+
+    <!-- Section 5: Adventures Powered by Real Travelers (5 Photo Slider & 9 Reviews) -->
+    <TestimonialsSection />
+
+    <!-- Section 6: Pricing Plans (Auto Monthly / Auto Yearly with Save 20%) -->
+    <PricingSection />
+
+    <!-- Section 7: FAQ Accordion & Quick Concierge Support Card -->
+    <FaqSection />
+
+    <!-- Section 8: How It Works ("From Planning to Discovery in Seconds") -->
+    <HowItWorksSection />
+
+    <!-- Section 9: Blog / Stories of Exploration -->
+    <BlogSection />
+
+    <!-- Section 10: Pre-footer App Download Banner ("Take Your Personal Guide Anywhere!") -->
+    <DownloadCtaSection />
+  </main>
+
+  <!-- Global Footer -->
+  <Footer />
 </Layout>

@@ -1,0 +1,55 @@
+---
+import { blogPosts } from '../../data/site-data';
+import SectionHeading from '../ui/SectionHeading.astro';
+---
+
+<section id="blog" class="relative px-5 pt-[160px]">
+  <!-- Awan biru muda di belakang blog -->
+  <div class="pointer-events-none absolute inset-x-0 top-[120px] h-[620px] bg-[linear-gradient(180deg,rgba(226,238,250,0)_0%,rgba(226,238,250,.7)_35%,rgba(240,246,252,.6)_70%,rgba(255,255,255,0)_100%)]" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-[1080px]">
+    <div class="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <SectionHeading
+        tag="Blogs"
+        title={'The Future of Exploration<br class="hidden md:block" /> <span>Starts with a Story</span>'}
+        align="left"
+      />
+      <p class="max-w-[400px] pb-[4px] text-[16.5px] leading-[28px] text-body md:mr-[2px]">
+        Discover how we are redefining boundaries for 62,000+ travelers through real-time data and elite storytelling.
+      </p>
+    </div>
+
+    <div class="mt-[56px] grid grid-cols-1 gap-[24px] md:grid-cols-3">
+      {blogPosts.map((post) => (
+        <a href={post.href} class="reveal group block rounded-[24px] border border-[#ececec] bg-white p-[8px] shadow-[0_14px_30px_-24px_rgba(40,90,160,0.45)] transition-transform duration-300 hover:-translate-y-1">
+          <div class="relative h-[300px] overflow-hidden rounded-[18px] bg-zinc-300">
+            <img src={post.image} alt={post.title} class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+            <span class="absolute bottom-[12px] left-[12px] inline-flex h-[30px] items-center rounded-full bg-black/45 px-[14px] text-[12.5px] font-medium text-white backdrop-blur-md">{post.category}</span>
+          </div>
+          <div class="px-[19px] pb-[20px] pt-[18px]">
+            <h3 class="text-[17px] font-medium leading-[26px] tracking-[-0.02em]">{post.title}</h3>
+            <div class="mt-[18px] flex items-center gap-[18px] text-[14.5px] text-[#555]">
+              <span class="inline-flex items-center gap-[6px]">
+                <svg class="h-[14px] w-[14px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15" rx="2.500" /><path d="M3.500 10h17M8 3v4M16 3v4" /></svg>
+                {post.date}
+              </span>
+              <span class="inline-flex items-center gap-[6px]">
+                <svg class="h-[14px] w-[14px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500" /><path d="M12 7.500V12l3 2" /></svg>
+                {post.readTime}
+              </span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="reveal mt-[40px] flex items-center justify-center gap-[12px]">
+      <button aria-label="Previous" class="flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-full bg-[#dedede] text-ink transition-colors hover:bg-[#d2d2d2]">
+        <svg class="h-[14px] w-[14px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button aria-label="Next" class="flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-full bg-black text-white transition-colors hover:bg-zinc-800">
+        <svg class="h-[14px] w-[14px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+  </div>
+</section>

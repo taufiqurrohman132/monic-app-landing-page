@@ -1,0 +1,29 @@
+---
+import { pillFeatures } from '../../data/site-data';
+
+// Ikon garis kecil untuk tiap pill
+const icons: Record<string, string> = {
+  discovery: '<path d="M12 3l2.200 5.300L20 9l-4.300 3.800L17 18.500 12 15.500 7 18.500l1.300-5.700L4 9l5.800-.700L12 3z"/>',
+  activity: '<path d="M4 5h16v14H4zM4 9h16M9 5v14"/>',
+  wallet: '<path d="M4 8a3 3 0 013-3h11v4M4 8v9a2 2 0 002 2h13V9H7a3 3 0 01-3-1zM16 14h.01"/>',
+  'shield-alert': '<path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6l8-3zM12 8.500v4M12 15.500h.01"/>',
+  sparkles: '<path d="M4 18l2-6 3 3 3-8 3 8 3-3 2 6zM7 21h10"/>',
+  map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
+};
+const loop = [...pillFeatures, ...pillFeatures];
+---
+
+<div class="mx-auto w-full max-w-[900px]">
+  <p class="text-center text-[14px] font-normal tracking-[-0.01em] text-[#6f6f6f]">See Our Top Notch Features</p>
+  <!-- Marquee dengan tepi memudar -->
+  <div class="sky-fade mt-[22px] overflow-hidden rounded-[18px] bg-[linear-gradient(180deg,#f6f6f6,#fbfbfb)] py-[14px]">
+    <div class="flex w-max animate-marquee items-center gap-[12px] pr-[12px] hover:[animation-play-state:paused]">
+      {loop.map((pill) => (
+        <div class="inline-flex h-[40px] shrink-0 items-center gap-[8px] rounded-[12px] border border-[#ececec] bg-white px-[14px] text-[13.5px] font-medium tracking-[-0.01em] text-ink shadow-[0_2px_8px_-4px_rgba(0,0,0,0.12)]">
+          <svg class="h-[16px] w-[16px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[pill.icon] ?? icons.sparkles} />
+          <span>{pill.title}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>

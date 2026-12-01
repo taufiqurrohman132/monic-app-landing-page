@@ -1,0 +1,94 @@
+---
+import { pricingPlans } from '../../data/site-data';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+// Ikon garis 3D sederhana per paket
+const planIcons: Record<string, string> = {
+  basic: '<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9L12 3zM4 7.500l8 4.500 8-4.500M12 12v9"/>',
+  pro: '<path d="M12 3l5 8h-3l4 7H6l4-7H7l5-8zM4 21h16"/>',
+  elite: '<path d="M12 3l4 2.200v4.300L12 11.700 8 9.500V5.200L12 3zM7 12.500l4 2.200V19l-4 2.200L3 19v-4.300l4-2.200zM17 12.500l4 2.200V19l-4 2.200-4-2.200v-4.300l4-2.200z"/>',
+};
+const fmt = (n: number) => (n === 0 ? '$0' : `$${n.toFixed(2)}`);
+---
+
+<section id="pricing" class="px-5 pt-[120px]">
+  <div class="panel-soft relative mx-auto max-w-[1080px] overflow-hidden rounded-[30px] px-[18px] pb-[44px] pt-[60px] sm:px-[42px]">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-70 [background-image:radial-gradient(#dfe6ee_1px,transparent_1px)] [background-size:12px_12px] [mask-image:linear-gradient(180deg,#000,transparent)]" aria-hidden="true"></div>
+
+    <div class="reveal relative">
+      <SectionHeading
+        tag="Our Pricing"
+        title={'One App, Every<br class="hidden md:block" /> Destination. <span>Choose Your Plan.</span>'}
+        description="Start with our free essential tools or unlock the full power of AI-driven exploration."
+        descClass="max-w-[460px]"
+      />
+    </div>
+
+    <!-- Toggle -->
+    <div class="reveal relative mt-[34px] flex items-center justify-center gap-[12px]">
+      <button id="btn-monthly" class="btn-dark inline-flex h-[44px] cursor-pointer items-center rounded-full px-[22px] text-[14px] font-medium">Build Monthly</button>
+      <div class="relative">
+        <button id="btn-yearly" class="btn-light inline-flex h-[44px] cursor-pointer items-center rounded-full px-[22px] text-[14px] font-medium">Build Yearly</button>
+        <span class="absolute -right-[18px] -top-[14px] rounded-[8px] bg-[#f9c632] px-[9px] py-[3px] text-[11px] font-medium text-ink shadow-sm">Save 15%</span>
+      </div>
+    </div>
+
+    <!-- Kartu harga -->
+    <div class="reveal relative mt-[44px] grid grid-cols-1 gap-[22px] md:grid-cols-3">
+      {pricingPlans.map((plan) => (
+        <div class="flex flex-col overflow-hidden rounded-[22px] border border-[#ebebeb] bg-[#f7f7f7] shadow-[0_10px_30px_-22px_rgba(40,90,160,0.4)]">
+          <!-- Bagian atas -->
+          <div class="px-[22px] pb-[22px] pt-[22px]">
+            <div class="flex items-start justify-between">
+              <svg class="h-[34px] w-[34px] text-[#2b2b2b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true" set:html={planIcons[plan.id]} />
+              <p class="flex items-baseline gap-[4px]">
+                <span class="plan-price text-[24px] font-medium tracking-[-0.03em]" data-monthly={plan.monthlyPrice} data-yearly={plan.annualPrice}>{fmt(plan.monthlyPrice)}</span>
+                <span class="plan-period text-[12px] text-[#777]">/ Per Month</span>
+              </p>
+            </div>
+            <div class="mt-[26px] flex items-center gap-[8px]">
+              <h3 class="text-[17px] font-medium tracking-[-0.02em]">{plan.name}</h3>
+              {plan.popular && <span class="rounded-full bg-[linear-gradient(180deg,#4a9bf0,#2f76d6)] px-[11px] py-[4px] text-[11.5px] font-medium text-white">Most Popular</span>}
+            </div>
+            <p class="mt-[8px] text-[14px] text-[#777]">{plan.description}</p>
+          </div>
+
+          <!-- Panel putih: fitur + CTA -->
+          <div class="flex flex-1 flex-col rounded-t-[20px] bg-white px-[22px] pb-[22px] pt-[22px] shadow-[0_-6px_20px_-18px_rgba(0,0,0,0.3)]">
+            <p class="text-[15px] font-medium tracking-[-0.01em]">Features Included:</p>
+            <ul class="mt-[10px] flex-1">
+              {plan.features.map((feat) => (
+                <li class="flex items-start gap-[10px] border-b border-[#eeeeee] py-[13px] text-[15px] leading-[22px] tracking-[-0.01em] text-[#222] last:border-b-0">
+                  <svg class="mt-[3px] h-[13px] w-[13px] shrink-0 text-[#3b82d6]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 8.500l3 3 6-7" /></svg>
+                  <span>{feat}</span>
+                </li>
+              ))}
+            </ul>
+            <a href="#download" class={`mt-[26px] inline-flex h-[44px] items-center justify-center rounded-full text-[15px] font-medium transition-transform hover:-translate-y-0.5 ${plan.popular ? 'btn-dark' : 'btn-light !text-[#3b82d6]'}`}>Get Started</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const btnMonthly = document.getElementById('btn-monthly');
+  const btnYearly = document.getElementById('btn-yearly');
+  const priceEls = document.querySelectorAll<HTMLElement>('.plan-price');
+  const fmt = (n: number) => (n === 0 ? '$0' : `$${n.toFixed(2)}`);
+
+  function setBilling(yearly: boolean) {
+    priceEls.forEach((el) => {
+      const v = parseFloat((yearly ? el.dataset.yearly : el.dataset.monthly) ?? '0');
+      el.textContent = fmt(v);
+    });
+    // Tombol aktif = gelap, tidak aktif = biru muda
+    btnMonthly?.classList.toggle('btn-dark', !yearly);
+    btnMonthly?.classList.toggle('btn-light', yearly);
+    btnYearly?.classList.toggle('btn-dark', yearly);
+    btnYearly?.classList.toggle('btn-light', !yearly);
+  }
+  btnMonthly?.addEventListener('click', () => setBilling(false));
+  btnYearly?.addEventListener('click', () => setBilling(true));
+</script>

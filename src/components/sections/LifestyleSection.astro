@@ -1,0 +1,61 @@
+---
+import { audienceTabs } from '../../data/site-data';
+import SectionHeading from '../ui/SectionHeading.astro';
+import PhoneMockup from '../ui/PhoneMockup.astro';
+import AppStoreButtons from '../ui/AppStoreButtons.astro';
+
+// Urutan 5 ponsel seperti desain: 2 samar di tepi, 2 samping, 1 tengah
+const phones = [
+  { variant: 'journal', w: 235, center: false, edge: true },
+  { variant: 'vibe', w: 235, center: false, edge: false },
+  { variant: 'tokyo', w: 304, center: true, edge: false },
+  { variant: 'plan', w: 235, center: false, edge: false },
+  { variant: 'journal', w: 235, center: false, edge: true },
+] as const;
+---
+
+<section id="features" class="relative px-5 pt-[80px]">
+  <!-- Awan lembut di belakang judul & ponsel -->
+  <div class="pointer-events-none absolute inset-x-0 top-[120px] mx-auto h-[520px] max-w-[1000px] rounded-[50%] bg-[radial-gradient(ellipse_at_50%_55%,rgba(170,205,240,.55)_0%,rgba(205,224,246,.35)_45%,transparent_72%)] blur-[18px]" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-[900px]">
+    <div class="reveal">
+      <SectionHeading
+        title={'Design a smarter travel lifestyle with a layout that keeps your <span>insights, health, and alerts simple to follow.</span>'}
+        class="max-w-[900px]"
+      />
+    </div>
+
+    <p class="reveal mt-[56px] text-center text-[14px] tracking-[-0.01em] text-[#6f6f6f]">Our Target Audience</p>
+    <div class="reveal mt-[16px] flex flex-wrap items-center justify-center gap-[10px]">
+      {audienceTabs.map((tab) => (
+        <span class="inline-flex h-[34px] items-center rounded-full bg-white px-[16px] text-[13px] font-medium tracking-[-0.01em] shadow-[0_4px_14px_-8px_rgba(0,0,0,0.25)] ring-1 ring-black/[0.04]"># {tab.label}</span>
+      ))}
+    </div>
+  </div>
+
+  <!-- 5 ponsel, tepi kiri/kanan memudar -->
+  <div class="reveal relative mx-auto mt-[56px] max-w-[1300px] overflow-hidden [mask-image:linear-gradient(90deg,transparent_0,#000_14%,#000_86%,transparent_100%)] max-md:[mask-image:none]">
+    <div class="flex items-start justify-center gap-[39px] max-md:gap-4 max-md:overflow-x-auto max-md:px-4">
+      {phones.map((p) => (
+        <div
+          class={`shrink-0 ${p.center ? '' : 'mt-[19px] max-md:hidden'} ${p.edge ? 'max-lg:hidden' : ''}`}
+          style={`width:${p.w}px`}
+        >
+          <PhoneMockup variant={p.variant} />
+        </div>
+      ))}
+      <!-- tampilan mobile: hanya ponsel tengah -->
+    </div>
+    <!-- Kabut bawah -->
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[70px] bg-gradient-to-t from-white to-transparent"></div>
+  </div>
+
+  <div class="reveal relative mx-auto mt-[40px] max-w-[690px] text-center">
+    <h3 class="text-[clamp(24px,2.22vw,32px)] font-medium leading-[1.25] tracking-[-0.04em]">Travel with Purpose, Not Just Pace</h3>
+    <p class="mx-auto mt-[22px] text-[16.5px] leading-[28px] text-body">
+      Stay on top of your travel goals with a system that fits your pace. Real-time data, AI-driven suggestions, and gentle safety nudges help you build memories that last.
+    </p>
+    <AppStoreButtons class="mt-[34px]" />
+  </div>
+</section>

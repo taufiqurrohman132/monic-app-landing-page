@@ -1,0 +1,54 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'dark' | 'light';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  class?: string;
+  target?: string;
+  rel?: string;
+  [key: string]: any;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  class: className = '',
+  target,
+  rel,
+  ...rest
+} = Astro.props;
+
+// Pill dengan gradien + bayangan seperti desain (tombol gelap & tombol biru muda)
+const baseStyles =
+  'inline-flex items-center justify-center font-medium whitespace-nowrap rounded-full cursor-pointer text-center transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2';
+
+const variants = {
+  primary: 'btn-dark',
+  dark: 'btn-dark',
+  secondary: 'btn-light',
+  light: 'btn-light',
+  outline: 'btn-light',
+  ghost: 'bg-transparent text-ink hover:bg-black/5',
+};
+
+const sizes = {
+  sm: 'h-[38px] px-[18px] text-[13px] gap-2',
+  md: 'h-[44px] px-[22px] text-[14px] gap-2',
+  lg: 'h-[47px] px-[26px] text-[15px] gap-2.5',
+};
+
+const classes = `${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`;
+---
+
+{
+  href ? (
+    <a href={href} class={classes} target={target} rel={rel} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button class={classes} {...rest}>
+      <slot />
+    </button>
+  )
+}

@@ -1,0 +1,188 @@
+---
+/**
+ * Mockup ponsel. Semua ukuran memakai satuan `cqw` (lebar ponsel = 100cqw),
+ * sehingga ponsel bisa diskalakan ke lebar berapa pun tanpa mengubah proporsi UI di dalamnya.
+ * Atur lebar lewat class pembungkus (mis. w-[379px]).
+ */
+interface Props {
+  variant?: 'tokyo' | 'journal' | 'vibe' | 'plan' | 'itinerary' | 'schedule' | 'health';
+  class?: string;
+}
+
+const { variant: rawVariant = 'tokyo', class: className = '' } = Astro.props;
+// alias lama -> varian baru
+const alias: Record<string, string> = { itinerary: 'journal', schedule: 'plan', health: 'plan' };
+const variant = alias[rawVariant] ?? rawVariant;
+
+const days = ['T', 'W', 'T', 'F', 'S', 'S', 'M'];
+---
+
+<div class={`relative aspect-[9/19.3] w-full [container-type:inline-size] ${className}`}>
+  <!-- Rangka titanium -->
+  <div class="absolute inset-0 rounded-[14.5cqw] bg-[linear-gradient(135deg,#e4e5ea_0%,#8d8e95_30%,#dcdde2_55%,#7f8087_80%,#d9dae0_100%)] p-[0.9cqw] shadow-[0_3cqw_9cqw_-3cqw_rgba(15,23,42,0.45)]">
+    <div class="h-full w-full rounded-[13.7cqw] bg-black p-[2.1cqw]">
+      <!-- Layar -->
+      <div class="font-phone relative h-full w-full overflow-hidden rounded-[11.8cqw] bg-white text-[#14161a]">
+        <!-- Latar langit untuk layar utama -->
+        {variant === 'tokyo' && (
+          <div class="absolute inset-0 bg-[radial-gradient(ellipse_80cqw_30cqw_at_50%_26cqw,#fdf0b8_0%,rgba(253,240,184,0)_70%),linear-gradient(180deg,#8fbdee_0%,#bcd8f3_14%,#e9eef0_30%,#ffffff_46%)]"></div>
+        )}
+        {variant === 'journal' && (
+          <div class="absolute inset-0 bg-[linear-gradient(180deg,#a9cdf0_0%,#d5e6f6_22%,#f6f9fc_45%,#fff_70%)]"></div>
+        )}
+        {variant === 'vibe' && (
+          <div class="absolute inset-0 bg-[linear-gradient(180deg,#9fc7ee_0%,#cfe3f6_18%,#f4f8fc_40%,#fff_62%)]"></div>
+        )}
+        {variant === 'plan' && (
+          <div class="absolute inset-0 bg-[linear-gradient(180deg,#a8cdf1_0%,#d6e7f7_20%,#f5f9fd_48%,#fff_70%)]"></div>
+        )}
+
+        <!-- Status bar -->
+        <div class="absolute inset-x-0 top-0 z-20 flex h-[10cqw] items-end justify-between px-[7.5cqw] text-[3.5cqw] font-bold">
+          <span>9:54</span>
+          <span class="flex items-center gap-[1cqw]">
+            <svg class="h-[3cqw] w-[4.4cqw]" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg class="h-[3cqw] w-[4cqw]" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1-1.1A10.4 10.4 0 008 .7C5.3.7 2.8 1.8 1 3.5l1 1.1a8.9 8.9 0 016-2.4zm0 3.3c1.4 0 2.7.5 3.7 1.4l1-1.1A7.3 7.3 0 008 4C6.2 4 4.5 4.700 3.300 5.800l1 1.100c1-.9 2.300-1.400 3.700-1.400zm0 3.100c.6 0 1.200.2 1.600.6L8 11l-1.600-1.800c.4-.4 1-.6 1.600-.6z"/></svg>
+            <span class="relative inline-block h-[3cqw] w-[6cqw] rounded-[1cqw] bg-[#14161a]"><span class="absolute right-[-0.9cqw] top-[0.9cqw] h-[1.2cqw] w-[0.5cqw] rounded-r bg-[#14161a]"></span></span>
+          </span>
+        </div>
+        <!-- Dynamic island -->
+        <div class="absolute left-1/2 top-[2.4cqw] z-30 h-[7.6cqw] w-[26cqw] -translate-x-1/2 rounded-full bg-black"></div>
+
+        {variant === 'tokyo' && (
+          <div class="relative z-10 flex h-full flex-col px-[5.5cqw] pt-[19cqw]">
+            <p class="text-center text-[7.4cqw] font-medium leading-[1.2] tracking-[-0.02em]">Ready to Explore</p>
+            <p class="text-center text-[8.6cqw] font-extrabold leading-[1.2] tracking-[-0.02em]">Tokyo!</p>
+
+            <div class="mt-[9cqw] flex items-center gap-[2.5cqw]">
+              <div class="flex h-[10.5cqw] flex-1 items-center gap-[2cqw] rounded-full bg-white/95 px-[3.5cqw] shadow-[0_1cqw_3cqw_-1cqw_rgba(0,0,0,.18)] ring-1 ring-black/5">
+                <svg class="h-[3.8cqw] w-[3.8cqw] text-[#4b5563]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+                <span class="text-[3.1cqw] text-[#9aa0a8]">Find places, food, Trips...</span>
+              </div>
+              <div class="flex h-[10.5cqw] w-[10.5cqw] items-center justify-center rounded-full bg-white/95 shadow-[0_1cqw_3cqw_-1cqw_rgba(0,0,0,.18)] ring-1 ring-black/5">
+                <svg class="h-[4cqw] w-[4cqw] text-[#374151]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+
+            <p class="mt-[6.5cqw] text-[4.7cqw] font-bold">AI Insights Today</p>
+            <div class="mt-[2.5cqw] flex gap-[2.5cqw] overflow-hidden">
+              {[
+                { l: 'Trending\nDestination', c: '#f59e0b' },
+                { l: 'Weather\nFriendly', c: '#38bdf8' },
+                { l: 'Hidden Gem\nPlace', c: '#34d399' },
+              ].map((t) => (
+                <div class="flex h-[25cqw] w-[26cqw] shrink-0 flex-col items-center justify-center rounded-[4.5cqw] bg-white shadow-[0_1cqw_4cqw_-1.5cqw_rgba(0,0,0,.2)] ring-1 ring-black/5">
+                  <svg class="h-[11cqw] w-[11cqw]" viewBox="0 0 48 48" fill="none">
+                    <path d="M24 5c-7 0-12 5-12 12 0 9 12 24 12 24s12-15 12-24c0-7-5-12-12-12z" fill={t.c} opacity=".9" />
+                    <circle cx="24" cy="17" r="5" fill="#fff" />
+                    <path d="M8 40l16 5 16-5-16-5-16 5z" fill="#d6c6a8" opacity=".7" />
+                  </svg>
+                  <span class="mt-[1.2cqw] whitespace-pre-line text-center text-[2.4cqw] font-medium leading-[1.25] text-[#374151]">{t.l}</span>
+                </div>
+              ))}
+            </div>
+
+            <p class="mt-[5cqw] text-[4.7cqw] font-bold">Locals by AI</p>
+            <div class="mt-[2.5cqw] flex gap-[3cqw]">
+              <div class="relative h-[40cqw] w-[44cqw] shrink-0 overflow-hidden rounded-[4.5cqw] bg-[linear-gradient(180deg,#8fd0f5_0%,#d6f0fb_100%)] p-[3cqw]">
+                <p class="text-[4cqw] font-bold">Mount Fuji</p>
+                <p class="text-[2.6cqw] text-[#475569]">富士信仰 (Fuji faith)</p>
+                <svg class="absolute inset-x-0 bottom-0" viewBox="0 0 100 40" fill="none"><path d="M0 40L38 8l8 6 6-4 48 30z" fill="#fff"/><path d="M0 40L30 20l20 20z" fill="#6bb6e5" opacity=".6"/></svg>
+              </div>
+              <div class="relative h-[40cqw] w-[44cqw] shrink-0 overflow-hidden rounded-[4.5cqw] bg-[linear-gradient(180deg,#fbc88a_0%,#fde6b8_100%)] p-[3cqw]">
+                <p class="text-[4cqw] font-bold">Kiyomizu de</p>
+                <p class="text-[2.6cqw] text-[#475569]">清水寺 (Water Temple)</p>
+                <div class="absolute bottom-0 left-[8cqw] h-[16cqw] w-[26cqw] rounded-t-[2cqw] bg-[#e2574c]/80"></div>
+              </div>
+            </div>
+
+            <div class="absolute bottom-[7cqw] left-1/2 flex -translate-x-1/2 items-center gap-[1.5cqw] rounded-full bg-white/80 p-[1.5cqw] shadow-[0_1cqw_4cqw_-1cqw_rgba(0,0,0,.25)] backdrop-blur">
+              <span class="flex h-[9.5cqw] w-[11cqw] items-center justify-center rounded-full bg-black text-white"><svg class="h-[4.4cqw] w-[4.4cqw]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9z" stroke-linejoin="round"/></svg></span>
+              <span class="flex h-[9.5cqw] w-[9.5cqw] items-center justify-center text-[#374151]"><svg class="h-[4.4cqw] w-[4.4cqw]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg></span>
+            </div>
+          </div>
+        )}
+
+        {variant === 'journal' && (
+          <div class="relative z-10 flex h-full flex-col px-[5.5cqw] pt-[14cqw]">
+            <div class="flex items-center justify-between">
+              <span class="flex h-[8cqw] w-[8cqw] items-center justify-center rounded-full bg-white/80 text-[4cqw]">‹</span>
+              <p class="text-[4.4cqw] font-semibold">Trip Journal</p>
+              <span class="flex h-[8cqw] w-[8cqw] items-center justify-center rounded-full bg-white/80 text-[4cqw]">⋯</span>
+            </div>
+            <div class="mt-[5cqw] flex gap-[2.5cqw]">
+              <span class="rounded-full bg-white px-[3.5cqw] py-[1.8cqw] text-[3cqw] font-semibold shadow-sm">🗓 Timeline</span>
+              <span class="rounded-full bg-white px-[3.5cqw] py-[1.8cqw] text-[3cqw] font-semibold shadow-sm">🎞 Storymode</span>
+            </div>
+            <div class="mt-[4cqw] h-[44cqw] overflow-hidden rounded-[4.5cqw] bg-[linear-gradient(180deg,#8fb7dc_0%,#dfe9f2_55%,#b9c7d4_100%)] shadow-sm">
+              <svg class="h-full w-full" viewBox="0 0 100 44" preserveAspectRatio="none" fill="none"><path d="M0 44L24 14l12 12 18-20 22 24 8-6 16 20z" fill="#fff" opacity=".85"/><path d="M0 44l30-16 18 16z" fill="#6e8db0" opacity=".5"/></svg>
+            </div>
+            <p class="mt-[5cqw] text-[4cqw] font-bold">Day 3 · Mount Takao</p>
+            <div class="mt-[3cqw] space-y-[2.5cqw]">
+              <div class="h-[16cqw] rounded-[4cqw] bg-white/90 shadow-sm"></div>
+              <div class="h-[16cqw] rounded-[4cqw] bg-white/90 shadow-sm"></div>
+            </div>
+          </div>
+        )}
+
+        {variant === 'vibe' && (
+          <div class="relative z-10 flex h-full flex-col px-[5cqw] pt-[14cqw]">
+            <div class="flex items-center gap-[2cqw]">
+              <div class="flex h-[9.5cqw] flex-1 items-center rounded-full bg-white/95 px-[3.5cqw] text-[3cqw] text-[#9aa0a8] shadow-sm">Search by vibe, place, tag...</div>
+              <span class="flex h-[9.5cqw] w-[9.5cqw] items-center justify-center rounded-full bg-white/95 text-[3.6cqw] shadow-sm">🎤</span>
+            </div>
+            <div class="mt-[3cqw] flex gap-[2cqw] text-[2.7cqw] font-semibold">
+              <span class="rounded-full bg-[#f9b81d] px-[3cqw] py-[1.5cqw]">Must-See</span>
+              <span class="rounded-full bg-white px-[3cqw] py-[1.5cqw]">Hidden Gem</span>
+              <span class="rounded-full bg-white px-[3cqw] py-[1.5cqw]">Food &amp; Cafe</span>
+            </div>
+            <div class="mt-[3.5cqw] h-[34cqw] rounded-[4.5cqw] bg-[linear-gradient(180deg,#b8d4ee_0%,#e7f0f8_100%)] p-[3cqw] shadow-sm">
+              <span class="inline-block rounded-full bg-white px-[3cqw] py-[1.2cqw] text-[2.5cqw] font-semibold">Find me base camp nue of Mount Takao</span>
+            </div>
+            <div class="mt-[4cqw] flex items-baseline justify-between"><p class="text-[3.8cqw] font-bold">Must-See Today</p><p class="text-[2.6cqw] font-semibold text-[#2f6fe0]">See All</p></div>
+            <div class="mt-[2cqw] grid grid-cols-2 gap-[2.5cqw]">
+              <div class="h-[30cqw] rounded-[3.5cqw] bg-[linear-gradient(180deg,#f3c3d0,#c9879b)] p-[2cqw] text-[2.4cqw] font-semibold text-white">Cherry Blossoms</div>
+              <div class="h-[30cqw] rounded-[3.5cqw] bg-[linear-gradient(180deg,#7ab3df,#b9d6ee)] p-[2cqw] text-[2.4cqw] font-semibold text-white">Mount Fuji</div>
+            </div>
+            <div class="mt-[3.5cqw] flex items-baseline justify-between"><p class="text-[3.8cqw] font-bold">Hidden Gems Nearby</p><p class="text-[2.6cqw] font-semibold text-[#2f6fe0]">See All</p></div>
+          </div>
+        )}
+
+        {variant === 'plan' && (
+          <div class="relative z-10 flex h-full flex-col px-[5cqw] pt-[14cqw]">
+            <div class="flex items-center justify-between">
+              <span class="flex h-[8cqw] w-[8cqw] items-center justify-center rounded-full bg-white/85 text-[4cqw]">‹</span>
+              <p class="text-[4.4cqw] font-semibold">Plan A Trip</p>
+              <span class="flex h-[8cqw] w-[8cqw] items-center justify-center rounded-full bg-white/85 text-[4cqw]">⋯</span>
+            </div>
+            <div class="mt-[4cqw] flex h-[10cqw] items-center rounded-full bg-white/95 px-[3.5cqw] text-[3cqw] shadow-sm">📍 Mount Fuji, Japan</div>
+            <div class="mt-[4cqw] rounded-[4.5cqw] bg-white p-[3.5cqw] shadow-[0_1cqw_4cqw_-1.5cqw_rgba(0,0,0,.2)]">
+              <div class="flex items-baseline justify-between"><p class="text-[3.5cqw] font-bold">Date &amp; Budget</p><p class="text-[2.6cqw] font-semibold text-[#2f6fe0]">Save</p></div>
+              <div class="mt-[2.5cqw] grid grid-cols-7 gap-[1cqw] text-center text-[2.3cqw]">
+                {days.map((d) => <span class="text-[#6b7280]">{d}</span>)}
+                {[14, 15, 16, 17, 18, 19, 20].map((n, i) => (
+                  <span class={`flex h-[6cqw] items-center justify-center rounded-full ${i === 0 ? 'bg-[#2f7de1] font-bold text-white' : 'bg-[#eef1f5]'}`}>{n}</span>
+                ))}
+              </div>
+              <p class="mt-[3cqw] text-[2.5cqw] font-semibold">Amount</p>
+              <div class="mt-[1cqw] rounded-[2cqw] border border-[#e5e7eb] px-[2.5cqw] py-[1.8cqw] text-[3cqw]">$1,100.00</div>
+              <div class="relative mt-[3.5cqw] h-[1.2cqw] rounded-full bg-[#dbe4ee]"><span class="absolute left-0 top-0 h-full w-[55%] rounded-full bg-[#2f7de1]"></span><span class="absolute left-[55%] top-1/2 h-[3cqw] w-[3cqw] -translate-y-1/2 rounded-full border-[0.6cqw] border-[#2f7de1] bg-white"></span></div>
+              <div class="mt-[1.5cqw] flex justify-between text-[2.3cqw] text-[#6b7280]"><span>$200.00</span><span>$2,000.00</span></div>
+            </div>
+            <div class="mt-[3cqw] rounded-[4.5cqw] bg-white p-[3.5cqw] shadow-[0_1cqw_4cqw_-1.5cqw_rgba(0,0,0,.2)]">
+              <div class="flex items-baseline justify-between"><p class="text-[3.5cqw] font-bold">Travel Style</p><p class="text-[2.6cqw] font-semibold text-[#2f6fe0]">Save</p></div>
+              <div class="mt-[2.5cqw] grid grid-cols-4 gap-[2cqw] text-center text-[2.1cqw]">
+                {['Adventure', 'Solo Travel', 'Road Trip', 'Family Tour'].map((s, i) => (
+                  <div><span class={`mx-auto flex h-[11cqw] w-[11cqw] items-center justify-center rounded-[2.5cqw] text-[5cqw] ${i === 0 ? 'bg-[#fdebb5] ring-1 ring-[#f0b429]' : 'bg-[#f1f3f6]'}`}>{['🧭', '🎒', '🚗', '👨‍👩‍👧'][i]}</span><span class="mt-[1cqw] block">{s}</span></div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        <!-- Home indicator -->
+        <div class="absolute bottom-[2cqw] left-1/2 z-20 h-[1.2cqw] w-[30cqw] -translate-x-1/2 rounded-full bg-[#14161a]"></div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+---
+interface Props {
+  variant?: 'default' | 'pill' | 'active' | 'outline' | 'blue' | 'muted';
+  class?: string;
+  dot?: boolean;
+}
+
+const { variant = 'default', class: className = '', dot = false } = Astro.props;
+
+const variants = {
+  default: 'bg-zinc-100 text-zinc-800 border border-zinc-200/80',
+  pill: 'bg-white/80 backdrop-blur-md text-zinc-700 border border-zinc-200/60 shadow-xs hover:border-zinc-300 transition-colors',
+  active: 'bg-zinc-900 text-white border border-zinc-900 shadow-xs',
+  outline: 'bg-transparent text-zinc-700 border border-zinc-300',
+  blue: 'bg-sky-50 text-sky-700 border border-sky-200/60 font-semibold',
+  muted: 'bg-zinc-50 text-zinc-500 border border-zinc-200/50 text-xs',
+};
+---
+
+<span class={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium tracking-tight ${variants[variant]} ${className}`}>
+  {dot && <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />}
+  <slot />
+</span>

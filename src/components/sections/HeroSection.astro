@@ -1,0 +1,64 @@
+---
+import PhoneMockup from '../ui/PhoneMockup.astro';
+import FeaturesPills from './FeaturesPills.astro';
+---
+
+<section id="hero" class="relative overflow-hidden px-5 pb-[56px] pt-[56px] text-center sm:pt-[90px]">
+  <!-- Pola titik halus di belakang judul -->
+  <div class="pointer-events-none absolute inset-x-0 top-[40px] mx-auto h-[420px] max-w-[1000px] opacity-60 [background-image:radial-gradient(#e6e6e6_1px,transparent_1px)] [background-size:12px_12px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_72%)]" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-[900px]">
+    <!-- Badge anggota -->
+    <!-- <div class="reveal inline-flex h-[36px] items-center gap-[10px] rounded-full border border-[#ececec] bg-white py-[3px] pl-[5px] pr-[4px] shadow-[0_4px_14px_-8px_rgba(0,0,0,0.2)]">
+      <span class="flex -space-x-[7px]">
+        <img class="h-[24px] w-[24px] rounded-full object-cover ring-2 ring-white" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80" alt="" />
+        <img class="h-[24px] w-[24px] rounded-full object-cover ring-2 ring-white" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80" alt="" />
+        <img class="h-[24px] w-[24px] rounded-full object-cover ring-2 ring-white" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=80&q=80" alt="" />
+      </span>
+      <span class="text-[12.5px] font-medium tracking-[-0.01em]">Join 3k+ Members</span>
+      <a href="#download" class="inline-flex h-[28px] items-center gap-[4px] rounded-full bg-[linear-gradient(180deg,#78b0ec,#4f8fd8)] px-[12px] text-[11.5px] font-medium text-white">
+        Get Access <span aria-hidden="true">→</span>
+      </a>
+    </div> -->
+
+    <!-- H1: Inter 500, 64px, baris 76px -->
+    <h1 class="reveal reveal-delay-1 mx-auto mt-[38px] text-[clamp(38px,4.45vw,64px)] font-medium leading-[1.17] tracking-[-0.04em] text-ink">
+      The Future of Travel <br class="hidden sm:block" />
+      Intelligence &amp; Well-being
+    </h1>
+
+    <p class="reveal reveal-delay-2 mx-auto mt-[20px] max-w-[640px] text-[16.5px] leading-[28px] text-body">
+      Don’t just book your trip—quantify it. Railtable synchronizes your itinerary with your biometrics to show the true pulse of your travel.
+    </p>
+
+    <div class="reveal reveal-delay-3 mt-[44px] flex flex-wrap items-center justify-center gap-[12px]">
+      <a href="#download" class="btn-dark btn-shine inline-flex h-[47px] items-center rounded-full px-[24px] text-[15px] font-medium transition-transform ">Download For Free</a>
+      <a href="#demo" class="btn-light inline-flex h-[47px] items-center gap-[10px] rounded-full px-[24px] text-[15px] font-medium transition-transform hover:-translate-y-0.5">
+        <svg class="h-[11px] w-[11px]" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1l9 5-9 5z" /></svg>
+        Watch Demo
+      </a>
+    </div>
+  </div>
+
+  <!-- Showcase 3 ponsel + lengkung langit (lengkung mulai 98px di bawah tombol, ponsel 130px di bawah puncak lengkung) -->
+  <div class="reveal reveal-delay-4 relative mx-auto mt-[98px] h-[630px] w-full max-w-[900px] select-none overflow-hidden" style="perspective: 1600px;">
+    <div class="pointer-events-none absolute left-1/2 top-0 h-[900px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_50%_0%,#dcebfb_0%,#edf5fd_40%,#ffffff_72%)]" aria-hidden="true"></div>
+
+    <div class="absolute left-1/2 top-[275px] hidden w-[300px] md:block" style="transform: translateX(-470px) rotateY(40deg); transform-origin: center;">
+      <PhoneMockup variant="journal" />
+    </div>
+    <div class="absolute left-1/2 top-[275px] hidden w-[300px] md:block" style="transform: translateX(170px) rotateY(-40deg); transform-origin: center;">
+      <PhoneMockup variant="vibe" />
+    </div>
+    <div class="absolute left-1/2 top-[130px] z-10 w-[379px] max-w-[78vw] -translate-x-1/2">
+      <PhoneMockup variant="tokyo" />
+    </div>
+
+    <div class="pointer-events-none absolute inset-x-[-60px] bottom-0 z-20 h-[230px] bg-gradient-to-t from-white via-white/95 to-transparent"></div>
+  </div>
+
+  <!-- Pill fitur -->
+  <div class="reveal relative z-30 mt-[22px]">
+    <FeaturesPills />
+  </div>
+</section>
