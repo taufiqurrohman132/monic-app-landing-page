@@ -1,25 +1,30 @@
 ---
-import { personaFeatures } from '../../data/site-data';
-import SectionHeading from '../ui/SectionHeading.astro';
+import { personaFeatures } from "../../data/site-data";
+import SectionHeading from "../ui/SectionHeading.astro";
 
 const tabs = [
-  { id: 'solo', label: 'Pencatat Harian' },
-  { id: 'nomads', label: 'Multi-Dompet' },
-  { id: 'family', label: 'Pengatur Anggaran' },
-  { id: 'privacy', label: 'Tampilan Personal' },
+  { id: "solo", label: "Pencatat Harian" },
+  { id: "nomads", label: "Multi-Dompet" },
+  { id: "family", label: "Pengatur Anggaran" },
+  { id: "privacy", label: "Tampilan Personal" },
 ];
-const initialPersona = personaFeatures['solo'];
+const personas = tabs.map((tab) => personaFeatures[tab.id]);
 ---
 
 <section id="about" class="px-5 pt-[154px]">
   <div class="panel-soft relative mx-auto max-w-[1080px] overflow-hidden rounded-[30px] px-[18px] pb-[42px] pt-[60px] sm:px-[52px]">
     <!-- Pola titik halus -->
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-75 [background-image:radial-gradient(#d5e2f7_1px,transparent_1px)] [background-size:12px_12px] [mask-image:linear-gradient(180deg,#000,transparent)]" aria-hidden="true"></div>
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-75 [background-image:radial-gradient(#d5e2f7_1px,transparent_1px)] [background-size:12px_12px] [mask-image:linear-gradient(180deg,#000,transparent)]"
+      aria-hidden="true"
+    ></div>
 
     <div class="reveal relative">
       <SectionHeading
         tag="Disesuaikan Untuk Anda"
-        title={'Pengalaman Keuangan<br class="hidden md:block" /> yang Mengikuti <span>Ritme Hidup Anda.</span>'}
+        title={
+          'Pengalaman Keuangan<br class="hidden md:block" /> yang Mengikuti <span>Ritme Hidup Anda.</span>'
+        }
         description="Mulai dari mencatat pengeluaran harian hingga menjaga batas anggaran bulanan, Monic beradaptasi dengan gaya pengelolaan uang Anda."
         descClass="max-w-[470px]"
       />
@@ -27,12 +32,27 @@ const initialPersona = personaFeatures['solo'];
 
     <!-- Tab dengan indikator geser -->
     <div class="reveal relative mt-[36px] flex justify-center">
-      <div id="persona-tab-container" class="relative inline-flex max-w-full flex-wrap items-center gap-[2px] rounded-full border border-[#dce6f7] bg-white/85 p-[5px]">
-        <div id="persona-tab-indicator" class="absolute bottom-[5px] top-[5px] rounded-full bg-[linear-gradient(180deg,#1a66ff_0%,#0044eb_100%)] shadow-[0_8px_16px_-6px_rgba(0,68,235,0.65)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"></div>
+      <div
+        id="persona-tab-container"
+        role="tablist"
+        aria-label="Fitur personalisasi Monic"
+        class="relative inline-flex max-w-full flex-wrap items-center justify-center gap-[2px] rounded-full border border-[#dce6f7] bg-white/85 p-[5px]"
+      >
+        <div
+          id="persona-tab-indicator"
+          aria-hidden="true"
+          class="persona-indicator absolute bottom-[5px] top-[5px] rounded-full bg-[linear-gradient(180deg,#1a66ff_0%,#0044eb_100%)] shadow-[0_8px_16px_-6px_rgba(0,68,235,0.65)]"
+        ></div>
         {tabs.map((tab, idx) => (
           <button
-            class={`persona-tab relative z-10 h-[42px] cursor-pointer rounded-full px-[22px] text-[14px] font-medium tracking-[-0.01em] transition-colors duration-200 ${idx === 0 ? 'text-white' : 'text-ink'}`}
+            type="button"
+            role="tab"
+            id={`persona-tab-${tab.id}`}
+            aria-selected={idx === 0 ? "true" : "false"}
+            aria-controls="persona-showcase-panel"
+            data-index={idx}
             data-persona-id={tab.id}
+            class={`persona-tab relative z-10 h-[42px] cursor-pointer rounded-full px-[20px] text-[14px] font-medium tracking-[-0.01em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${idx === 0 ? "text-white" : "text-ink"}`}
           >
             {tab.label}
           </button>
@@ -40,83 +60,216 @@ const initialPersona = personaFeatures['solo'];
       </div>
     </div>
 
-    <!-- Kartu foto -->
-    <div class="reveal group relative mt-[36px] h-[420px] overflow-hidden rounded-[24px] bg-zinc-800 sm:h-[540px]">
-      <img
-        id="persona-image"
-        src={initialPersona.image}
-        alt="Ilustrasi pengelolaan keuangan pribadi dengan Monic"
-        class="absolute inset-0 h-full w-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-[1.03]"
-      />
-      <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.05)_30%,rgba(0,0,0,0.62)_100%),linear-gradient(90deg,rgba(0,0,0,0.35),transparent_60%)]"></div>
-      <div class="absolute bottom-[34px] left-[30px] right-[30px] text-white sm:left-[47px]">
-        <p id="persona-quote" class="max-w-[410px] text-[15px] leading-[26px] transition-opacity duration-300">{initialPersona.quote}</p>
-        <div class="mt-[18px] flex items-baseline gap-[10px]">
-          <span id="persona-stat-value" class="text-[clamp(34px,3.125vw,45px)] font-medium leading-none tracking-[-0.04em]">{initialPersona.statValue}</span>
-          <span id="persona-stat-label" class="text-[12px] text-white/90">{initialPersona.statLabel}</span>
-        </div>
+    <!-- Split Showcase Carousel (Swipe Horizontal) -->
+    <div
+      id="persona-showcase-panel"
+      role="tabpanel"
+      aria-labelledby="persona-tab-solo"
+      class="reveal relative mt-[36px] overflow-hidden rounded-[24px] border border-[#dce6f7] bg-white shadow-[0_28px_70px_-15px_rgba(0,72,255,0.65)]"
+    >
+      <div id="persona-track" class="persona-track flex will-change-transform">
+        {personas.map((persona, idx) => (
+          <div
+            class="persona-slide w-full shrink-0"
+            data-slide-index={idx}
+            inert={idx !== 0 ? true : undefined}
+          >
+            <div class="grid grid-cols-1 items-center lg:grid-cols-[1.08fr_0.92fr]">
+              <!-- Kolom Kiri: Detail Fitur & Metrik -->
+              <div class="flex flex-col justify-center p-[28px] sm:p-[44px]">
+                <div class="inline-flex w-fit items-center gap-[10px] rounded-full border border-[#dce7fe] bg-[#eef4ff] px-[14px] py-[7px]">
+                  <span class="text-[15px] font-semibold tracking-[-0.02em] text-[#0048ff]">
+                    {persona.statValue}
+                  </span>
+                  <span
+                    class="h-[14px] w-[1px] bg-[#c7dafc]"
+                    aria-hidden="true"
+                  ></span>
+                  <span class="text-[12.5px] font-medium text-[#0f2a66]">
+                    {persona.statLabel}
+                  </span>
+                </div>
+
+                <h3 class="mt-[22px] text-[clamp(24px,2.2vw,30px)] font-medium leading-[1.2] tracking-[-0.03em] text-ink">
+                  {persona.name}
+                </h3>
+
+                <p class="mt-[14px] text-[15.5px] leading-[26px] text-body">
+                  {persona.description}
+                </p>
+
+                <ul class="mt-[24px] space-y-[12px]">
+                  {persona.highlights.map((item) => (
+                    <li class="flex items-start gap-[10px] text-[14px] leading-[22px] text-ink">
+                      <span
+                        class="mt-[3px] flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#eef4ff] text-[10px] font-bold text-[#0048ff]"
+                        aria-hidden="true"
+                      >
+                        ✓
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <p class="mt-[26px] border-l-2 border-[#0048ff]/35 pl-[14px] text-[13.5px] leading-[22px] text-mute">
+                  {persona.quote}
+                </p>
+              </div>
+
+              <!-- Kolom Kanan: Mockup Layar Asli Monic -->
+              <div class="relative flex h-[400px] items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_45%,#dbeafe_0%,#eff6ff_58%,#f8fafc_100%)] px-[20px] py-[28px] sm:h-[480px] lg:h-[520px]">
+                <div
+                  class="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(#cbdcf7_1px,transparent_1px)] [background-size:14px_14px]"
+                  aria-hidden="true"
+                ></div>
+                <div class="relative w-[420px] sm:w-[470px]">
+                  <img
+                    src={persona.image}
+                    alt={persona.imageAlt}
+                    class="block h-auto w-full select-none drop-shadow-[0_16px_28px_rgba(0,72,255,0.65)] drop-shadow-[0_32px_56px_rgba(59,130,246,0.35)]"
+                    draggable="false"
+                    loading="eager"
+                  />
+                </div>
+                <div
+                  class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[48px] bg-gradient-to-t from-white/80 to-transparent"
+                  aria-hidden="true"
+                ></div>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </div>
 </section>
 
-<script>
-  import { personaFeatures } from '../../data/site-data';
+<style>
+  .persona-track {
+    transition: transform 850ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
 
-  const container = document.getElementById('persona-tab-container');
-  const indicator = document.getElementById('persona-tab-indicator');
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.persona-tab');
-  const image = document.getElementById('persona-image') as HTMLImageElement;
-  const quote = document.getElementById('persona-quote');
-  const statVal = document.getElementById('persona-stat-value');
-  const statLabel = document.getElementById('persona-stat-label');
+  .persona-indicator {
+    transition:
+      left 650ms cubic-bezier(0.32, 0.72, 0, 1),
+      top 650ms cubic-bezier(0.32, 0.72, 0, 1),
+      width 650ms cubic-bezier(0.32, 0.72, 0, 1),
+      height 650ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .persona-track,
+    .persona-indicator {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  const container = document.getElementById("persona-tab-container");
+  const indicator = document.getElementById("persona-tab-indicator");
+  const panel = document.getElementById("persona-showcase-panel");
+  const track = document.getElementById("persona-track");
+  const buttons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>(".persona-tab"),
+  );
+  const slides = Array.from(
+    document.querySelectorAll<HTMLElement>(".persona-slide"),
+  );
+
+  let activeIndex = 0;
 
   function updateIndicator(btn: HTMLButtonElement) {
     if (!indicator || !container) return;
     const btnRect = btn.getBoundingClientRect();
     const containerRect = container.getBoundingClientRect();
     indicator.style.left = `${btnRect.left - containerRect.left}px`;
+    indicator.style.top = `${btnRect.top - containerRect.top}px`;
     indicator.style.width = `${btnRect.width}px`;
+    indicator.style.height = `${btnRect.height}px`;
+  }
+
+  function selectIndex(index: number) {
+    if (index < 0 || index >= buttons.length) return;
+    activeIndex = index;
+    const activeBtn = buttons[activeIndex];
+
+    buttons.forEach((b, i) => {
+      const isSelected = i === activeIndex;
+      b.classList.toggle("text-white", isSelected);
+      b.classList.toggle("text-ink", !isSelected);
+      b.setAttribute("aria-selected", isSelected ? "true" : "false");
+    });
+
+    slides.forEach((slide, i) => {
+      if (i === activeIndex) {
+        slide.removeAttribute("inert");
+      } else {
+        slide.setAttribute("inert", "");
+      }
+    });
+
+    panel?.setAttribute("aria-labelledby", activeBtn.id);
+    updateIndicator(activeBtn);
+
+    if (track) {
+      track.style.transform = `translate3d(-${activeIndex * 100}%, 0, 0)`;
+    }
   }
 
   if (buttons.length > 0 && indicator) {
     updateIndicator(buttons[0]);
-    window.addEventListener('resize', () => {
-      const activeBtn = document.querySelector<HTMLButtonElement>('.persona-tab.text-white');
-      if (activeBtn) updateIndicator(activeBtn);
+    window.addEventListener("resize", () => {
+      updateIndicator(buttons[activeIndex] ?? buttons[0]);
     });
   }
 
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-persona-id');
-      if (!id || !personaFeatures[id]) return;
-
-      buttons.forEach((b) => {
-        b.classList.remove('text-white');
-        b.classList.add('text-ink');
-      });
-      btn.classList.add('text-white');
-      btn.classList.remove('text-ink');
-      updateIndicator(btn);
-
-      const data = personaFeatures[id];
-      if (image) {
-        image.style.opacity = '0.6';
-        setTimeout(() => {
-          image.src = data.image;
-          image.style.opacity = '1';
-        }, 150);
+  buttons.forEach((btn, idx) => {
+    btn.addEventListener("click", () => selectIndex(idx));
+    btn.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        const nextIdx = (idx + 1) % buttons.length;
+        buttons[nextIdx].focus();
+        selectIndex(nextIdx);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        const prevIdx = (idx - 1 + buttons.length) % buttons.length;
+        buttons[prevIdx].focus();
+        selectIndex(prevIdx);
       }
-      if (quote) {
-        quote.style.opacity = '0';
-        setTimeout(() => {
-          quote.textContent = data.quote;
-          quote.style.opacity = '1';
-        }, 150);
-      }
-      if (statVal) statVal.textContent = data.statValue;
-      if (statLabel) statLabel.textContent = data.statLabel;
     });
   });
+
+  // Dukungan swipe sentuh pada perangkat mobile/tablet
+  if (panel) {
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    panel.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+      },
+      { passive: true },
+    );
+
+    panel.addEventListener(
+      "touchend",
+      (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0 && activeIndex < buttons.length - 1) {
+            selectIndex(activeIndex + 1);
+          } else if (dx > 0 && activeIndex > 0) {
+            selectIndex(activeIndex - 1);
+          }
+        }
+      },
+      { passive: true },
+    );
+  }
 </script>

@@ -35,6 +35,8 @@ export interface PersonaFeature {
   statValue: string;
   statLabel: string;
   image: string;
+  imageAlt: string;
+  highlights: string[];
 }
 
 export interface Testimonial {

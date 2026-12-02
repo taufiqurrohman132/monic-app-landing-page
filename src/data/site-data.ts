@@ -58,7 +58,13 @@ export const personaFeatures: Record<string, PersonaFeature> = {
       'Tidak ada lagi uang keluar yang terlewat—semua transaksi tercatat rapi lengkap dengan sumber dana dan catatan.',
     statValue: '3 dtk',
     statLabel: 'Rata-rata Catat Transaksi',
-    image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=80',
+    image: encodeURI('/image/phone-miring-kanan/iMockup - iPhone 15 Pro Max (39).webp'),
+    imageAlt: 'Tampilan layar Tambah Transaksi Monic dengan keypad nominal cepat',
+    highlights: [
+      'Keypad nominal cepat untuk pengeluaran & pemasukan',
+      'Pilih tanggal, waktu, kategori, dan sumber dana sekali sentuh',
+      'Ubah, salin, atau bagikan detail transaksi kapan saja',
+    ],
   },
   nomads: {
     id: 'nomads',
@@ -69,7 +75,13 @@ export const personaFeatures: Record<string, PersonaFeature> = {
       'Lihat pertumbuhan aset bulan ini dalam sekejap, atau sembunyikan nominal saldo saat berada di tempat umum.',
     statValue: '4+ Akun',
     statLabel: 'Bank, E-Wallet & Tunai',
-    image: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1600&q=80',
+    image: encodeURI('/image/phone-miring-kir/iMockup - iPhone 15 Pro Max (33).webp'),
+    imageAlt: 'Tampilan layar Akun dan Aset Monic dengan Total Saldo Gabungan',
+    highlights: [
+      'Total Saldo Gabungan dari Bank, E-Wallet, dan Tunai',
+      'Indikator persentase pertumbuhan aset bulanan',
+      'Mode privasi ikon mata untuk menyembunyikan nominal saldo',
+    ],
   },
   family: {
     id: 'family',
@@ -80,7 +92,13 @@ export const personaFeatures: Record<string, PersonaFeature> = {
       'Aktifkan pengingat otomatis di 80% dan 100% agar pengeluaran tetap terkendali sebelum akhir bulan.',
     statValue: '80% / 100%',
     statLabel: 'Pengingat Batas Otomatis',
-    image: 'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1600&q=80',
+    image: encodeURI('/image/phone-miring-kanan/iMockup - iPhone 15 Pro Max (45).webp'),
+    imageAlt: 'Tampilan layar Pengaturan Notifikasi Anggaran Monic',
+    highlights: [
+      'Notifikasi otomatis saat anggaran mencapai 80% dan 100%',
+      'Atur pengingat terpisah per kategori pengeluaran',
+      'Pantau sisa anggaran & smart tip mingguan di Beranda',
+    ],
   },
   privacy: {
     id: 'privacy',
@@ -91,7 +109,13 @@ export const personaFeatures: Record<string, PersonaFeature> = {
       'Atur bahasa, mata uang Rupiah (IDR), dan kategori kustom tanpa biaya tambahan sama sekali.',
     statValue: '6 Warna',
     statLabel: 'Aksen & Tema Kustom',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80',
+    image: encodeURI('/image/phone-miring-kir/iMockup - iPhone 15 Pro Max (36).webp'),
+    imageAlt: 'Tampilan layar Pengaturan Tema dan 6 Warna Aksen Monic',
+    highlights: [
+      'Mode Terang, Gelap, atau otomatis Ikuti Sistem',
+      '6 warna aksen: Biru, Zamrud, Violet, Koral, Toska, dan Amber',
+      'Kelola kategori dan preferensi bahasa & mata uang secara bebas',
+    ],
   },
 };
 

@@ -3,28 +3,52 @@ import AppStoreButtons from '../ui/AppStoreButtons.astro';
 ---
 
 <section id="download" class="px-5 pt-[150px]">
-  <div class="panel-soft reveal relative mx-auto h-auto max-w-[1080px] overflow-hidden rounded-[36px] px-[28px] py-[40px] md:h-[438px] md:px-[42px] md:py-0">
-    <div class="pointer-events-none absolute inset-0 opacity-75 [background-image:radial-gradient(#d5e2f7_1px,transparent_1px)] [background-size:12px_12px] [mask-image:linear-gradient(180deg,#000,transparent_60%)]" aria-hidden="true"></div>
+  <div class="reveal relative mx-auto max-w-[1080px] overflow-hidden rounded-[36px] bg-[linear-gradient(135deg,#00279c_0%,#0048ff_55%,#2b75ff_100%)] px-[28px] py-[44px] text-white shadow-[0_32px_68px_-24px_rgba(0,72,255,0.58)] md:h-[456px] md:px-[52px] md:py-0">
+    <!-- Pola titik & pendar cahaya -->
+    <div class="pointer-events-none absolute inset-0 opacity-20 [background-image:radial-gradient(#ffffff_1px,transparent_1px)] [background-size:14px_14px] [mask-image:linear-gradient(180deg,#000,transparent_85%)]" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -right-[80px] -top-[90px] h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(147,197,253,0.45)_0%,transparent_70%)]" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-[120px] left-[24%] h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.22)_0%,transparent_70%)]" aria-hidden="true"></div>
 
-    <!-- Lengkung langit di belakang ponsel -->
-    <div class="pointer-events-none absolute right-[40px] top-[22px] hidden h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle_at_50%_0%,#bdd6ff_0%,#e5efff_45%,rgba(255,255,255,0)_72%)] md:block" aria-hidden="true"></div>
+    <!-- Konten Kiri -->
+    <div class="relative z-10 flex h-full flex-col justify-center md:max-w-[470px]">
+      <span class="inline-flex w-fit items-center gap-[8px] rounded-full border border-white/20 bg-white/10 px-[14px] py-[6px] text-[12px] font-medium text-white/95 backdrop-blur-sm">
+        100% Gratis • Tanpa Iklan • Ringan
+      </span>
 
-    <div class="relative flex h-full flex-col justify-center md:max-w-[440px]">
-      <h2 class="text-[clamp(28px,2.3vw,33px)] font-medium leading-[1.25] tracking-[-0.04em]">Bawa Catatan Keuangan<br class="hidden md:block" /> Anda Ke Mana Saja!</h2>
-      <p class="mt-[18px] max-w-[430px] text-[14.5px] leading-[26px] text-[#777]">
-        Catat transaksi lebih cepat, pantau gabungan saldo Bank &amp; E-Wallet, serta jaga anggaran tetap aman — 100% gratis di genggaman Anda.
+      <h2 class="mt-[18px] text-[clamp(28px,2.4vw,35px)] font-medium leading-[1.2] tracking-[-0.04em] text-white">
+        Bawa Catatan Keuangan<br class="hidden md:block" /> Anda Ke Mana Saja!
+      </h2>
+
+      <p class="mt-[16px] max-w-[430px] text-[15px] leading-[26px] text-white/85">
+        Catat transaksi lebih cepat, pantau gabungan saldo Bank &amp; E-Wallet, serta jaga anggaran tetap aman — selalu siap di genggaman Anda.
       </p>
-      <AppStoreButtons class="mt-[32px] !justify-start" />
+
+      <AppStoreButtons variant="inverted" class="mt-[30px] !justify-start" />
     </div>
 
-    <div class="absolute right-[138px] top-[96px] hidden w-[296px] md:block">
-      <img
-        src={encodeURI('/image/screen/iMockup - iPhone 15 Pro Max (8).png')}
-        alt="Tampilan Statistik Wawasan aplikasi Monic"
-        class="block h-auto w-full select-none"
-        draggable="false"
-        loading="lazy"
-      />
+    <!-- Visual Kanan: Dual 3D Angled Overlapping iPhone Mockups -->
+    <div class="pointer-events-none absolute bottom-0 right-[20px] top-0 hidden w-[490px] md:block lg:right-[36px]" aria-hidden="true">
+      <!-- Ponsel Belakang: Statistik Wawasan (miring kiri 3D) -->
+      <div class="absolute right-[185px] top-[56px] w-[290px] opacity-95">
+        <img
+          src={encodeURI('/image/phone-miring-kir/iMockup - iPhone 15 Pro Max (34).webp')}
+          alt=""
+          class="block h-auto w-full select-none drop-shadow-[0_26px_42px_rgba(0,38,168,0.52)]"
+          draggable="false"
+          loading="lazy"
+        />
+      </div>
+
+      <!-- Ponsel Depan: Beranda Dashboard (miring kanan 3D) -->
+      <div class="absolute -right-[8px] top-[14px] z-10 w-[325px]">
+        <img
+          src={encodeURI('/image/phone-miring-kanan/iMockup - iPhone 15 Pro Max (37).webp')}
+          alt="Tampilan Dashboard aplikasi Monic di iPhone"
+          class="block h-auto w-full select-none drop-shadow-[0_28px_48px_rgba(0,38,168,0.6)]"
+          draggable="false"
+          loading="lazy"
+        />
+      </div>
     </div>
   </div>
 </section>
