@@ -1,16 +1,37 @@
 ---
-import { audienceTabs } from '../../data/site-data';
-import SectionHeading from '../ui/SectionHeading.astro';
-import AppStoreButtons from '../ui/AppStoreButtons.astro';
+import { audienceTabs } from "../../data/site-data";
+import SectionHeading from "../ui/SectionHeading.astro";
+import AppStoreButtons from "../ui/AppStoreButtons.astro";
 
 const screenImages = [
-  { src: encodeURI('/image/screen/iMockup - iPhone 15 Pro Max (5).png'), alt: 'Tampilan Tambah Transaksi Monic' },
-  { src: encodeURI('/image/screen/iMockup - iPhone 15 Pro Max (6).png'), alt: 'Tampilan Detail Transaksi Monic' },
-  { src: encodeURI('/image/screen/iMockup - iPhone 15 Pro Max (7).png'), alt: 'Tampilan Akun dan Aset Monic' },
-  { src: encodeURI('/image/screen/iMockup - iPhone 15 Pro Max (8).png'), alt: 'Tampilan Statistik Wawasan Monic' },
-  { src: encodeURI('/image/screen/iMockup - iPhone 15 Pro Max (9).png'), alt: 'Tampilan Pengaturan Notifikasi Anggaran Monic' },
-  { src: encodeURI('/image/screen/iMockup - iPhone 15 Pro Max (10).png'), alt: 'Tampilan Pengaturan Tema dan Warna Monic' },
-  { src: encodeURI('/image/screen/iMockup - iPhone 15 Pro Max (11).png'), alt: 'Tampilan Beranda Dashboard Monic' },
+  {
+    src: encodeURI("/image/screen/iMockup - iPhone 15 Pro Max (5).webp"),
+    alt: "Tampilan Tambah Transaksi Monic",
+  },
+  {
+    src: encodeURI("/image/screen/iMockup - iPhone 15 Pro Max (6).webp"),
+    alt: "Tampilan Detail Transaksi Monic",
+  },
+  {
+    src: encodeURI("/image/screen/iMockup - iPhone 15 Pro Max (7).webp"),
+    alt: "Tampilan Akun dan Aset Monic",
+  },
+  {
+    src: encodeURI("/image/screen/iMockup - iPhone 15 Pro Max (8).webp"),
+    alt: "Tampilan Statistik Wawasan Monic",
+  },
+  {
+    src: encodeURI("/image/screen/iMockup - iPhone 15 Pro Max (9).webp"),
+    alt: "Tampilan Pengaturan Notifikasi Anggaran Monic",
+  },
+  {
+    src: encodeURI("/image/screen/iMockup - iPhone 15 Pro Max (10).webp"),
+    alt: "Tampilan Pengaturan Tema dan Warna Monic",
+  },
+  {
+    src: encodeURI("/image/screen/iMockup - iPhone 15 Pro Max (11).webp"),
+    alt: "Tampilan Beranda Dashboard Monic",
+  },
 ];
 
 const total = screenImages.length;
@@ -23,7 +44,10 @@ function getCircularOffset(index: number, active: number, length: number) {
   return diff;
 }
 
-const slotMap: Record<number, { x: number; y: number; scale: number; opacity: number; z: number }> = {
+const slotMap: Record<
+  number,
+  { x: number; y: number; scale: number; opacity: number; z: number }
+> = {
   [-3]: { x: -856.5, y: 19, scale: 0.773, opacity: 0, z: 0 },
   [-2]: { x: -582.5, y: 19, scale: 0.773, opacity: 1, z: 5 },
   [-1]: { x: -308.5, y: 19, scale: 0.773, opacity: 1, z: 10 },
@@ -35,21 +59,32 @@ const slotMap: Record<number, { x: number; y: number; scale: number; opacity: nu
 ---
 
 <section id="features" class="relative px-5 pt-[80px]">
-  <!-- Awan lembut di belakang judul & ponsel -->
-  <div class="pointer-events-none absolute inset-x-0 top-[120px] mx-auto h-[520px] max-w-[1000px] rounded-[50%] bg-[radial-gradient(ellipse_at_50%_55%,rgba(0,82,255,0.14)_0%,rgba(147,197,253,0.35)_45%,transparent_72%)] blur-[18px]" aria-hidden="true"></div>
+  <!-- Awan biru pekat di tengah, super halus dan menyebar di pinggir -->
+  <div
+    class="pointer-events-none absolute inset-x-0 top-[120px] mx-auto h-[540px] max-w-[1040px] rounded-[50%] bg-[radial-gradient(ellipse_at_50%_52%,rgba(0,72,255,1)_0%,rgba(59,130,246,0.8)_25%,rgba(147,197,253,0.4)_55%,transparent_85%)] blur-[60px]"
+    aria-hidden="true"
+  ></div>
 
   <div class="relative mx-auto max-w-[900px]">
     <div class="reveal">
       <SectionHeading
-        title={'Rancang kebiasaan finansial yang rapi untuk membuat <span>saldo, transaksi, dan anggaran mudah dipantau.</span>'}
+        title={
+          "Rancang kebiasaan finansial yang rapi untuk membuat <span>saldo, transaksi, dan anggaran mudah dipantau.</span>"
+        }
         class="max-w-[900px]"
+        titleClass="text-ink [&_span]:!text-[#0038d8]"
       />
     </div>
 
-    <p class="reveal mt-[56px] text-center text-[14px] tracking-[-0.01em] text-mute">Cocok Untuk Semua Kalangan</p>
+    <p class="reveal mt-[56px] text-center text-[14px] font-medium tracking-[-0.01em] text-[#0b2559]">
+      Cocok Untuk Semua Kalangan
+    </p>
     <div class="reveal mt-[16px] flex flex-wrap items-center justify-center gap-[10px]">
       {audienceTabs.map((tab) => (
-        <span class="inline-flex h-[34px] items-center rounded-full bg-white px-[16px] text-[13px] font-medium tracking-[-0.01em] text-ink shadow-[0_4px_14px_-8px_rgba(0,68,235,0.22)] ring-1 ring-[#0048ff]/10"><span class="mr-1 text-[#0048ff]">#</span>{tab.label}</span>
+        <span class="inline-flex h-[36px] items-center rounded-full bg-white/50 px-[16px] text-[13px] font-medium tracking-[-0.01em] text-[#0b2559] shadow-[0_8px_24px_-8px_rgba(0,56,216,0.28)] backdrop-blur-md">
+          <span class="mr-1 font-semibold text-[#0048ff]">#</span>
+          {tab.label}
+        </span>
       ))}
     </div>
   </div>
@@ -73,18 +108,20 @@ const slotMap: Record<number, { x: number; y: number; scale: number; opacity: nu
           data-carousel-item
           data-index={i}
           data-offset={offset}
-          aria-label={isCenter ? `${img.alt} (active)` : `Show ${img.alt} in center`}
-          aria-hidden={isHidden ? 'true' : undefined}
+          aria-label={
+            isCenter ? `${img.alt} (active)` : `Show ${img.alt} in center`
+          }
+          aria-hidden={isHidden ? "true" : undefined}
           tabindex={isHidden || isCenter ? -1 : 0}
-          class={`absolute left-1/2 top-0 w-[304px] origin-top select-none rounded-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 ${isCenter ? 'cursor-default' : 'cursor-pointer'}`}
-          style={`transform: translate3d(calc(-50% + ${slot.x}px), ${slot.y}px, 0) scale(${slot.scale}); opacity: ${slot.opacity}; z-index: ${slot.z}; pointer-events: ${isHidden ? 'none' : 'auto'};`}
+          class={`absolute left-1/2 top-0 w-[304px] origin-top select-none rounded-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 ${isCenter ? "cursor-default" : "cursor-pointer"}`}
+          style={`transform: translate3d(calc(-50% + ${slot.x}px), ${slot.y}px, 0) scale(${slot.scale}); opacity: ${slot.opacity}; z-index: ${slot.z}; pointer-events: ${isHidden ? "none" : "auto"};`}
         >
           <img
             src={img.src}
             alt={img.alt}
-            class="block h-auto w-full select-none"
+            class="block h-auto w-full select-none drop-shadow-[0_24px_42px_rgba(0,72,255,0.28)]"
             draggable="false"
-            loading={isCenter ? 'eager' : 'lazy'}
+            loading={isCenter ? "eager" : "lazy"}
           />
         </button>
       );
@@ -94,9 +131,13 @@ const slotMap: Record<number, { x: number; y: number; scale: number; opacity: nu
   </div>
 
   <div class="reveal relative mx-auto mt-[40px] max-w-[690px] text-center">
-    <h3 class="text-[clamp(24px,2.22vw,32px)] font-medium leading-[1.25] tracking-[-0.04em]">Atur Uang dengan Tujuan yang Jelas</h3>
+    <h3 class="text-[clamp(24px,2.22vw,32px)] font-medium leading-[1.25] tracking-[-0.04em]">
+      Atur Uang dengan Tujuan yang Jelas
+    </h3>
     <p class="mx-auto mt-[22px] text-[16.5px] leading-[28px] text-body">
-      Tetap kendalikan keuangan harian Anda tanpa rumit. Ringkasan saldo real-time, grafik distribusi pengeluaran, dan pengingat batas anggaran membantu Anda menabung lebih konsisten.
+      Tetap kendalikan keuangan harian Anda tanpa rumit. Ringkasan saldo
+      real-time, grafik distribusi pengeluaran, dan pengingat batas anggaran
+      membantu Anda menabung lebih konsisten.
     </p>
     <AppStoreButtons class="mt-[34px]" />
   </div>
@@ -110,7 +151,7 @@ const slotMap: Record<number, { x: number; y: number; scale: number; opacity: nu
     will-change: transform, opacity;
   }
 
-  [data-carousel-item][data-no-anim='true'] {
+  [data-carousel-item][data-no-anim="true"] {
     transition: none !important;
   }
 
@@ -121,15 +162,15 @@ const slotMap: Record<number, { x: number; y: number; scale: number; opacity: nu
   }
 
   @media (max-width: 1023px) {
-    [data-carousel-item][data-offset='-2'],
-    [data-carousel-item][data-offset='2'] {
+    [data-carousel-item][data-offset="-2"],
+    [data-carousel-item][data-offset="2"] {
       opacity: 0 !important;
       pointer-events: none !important;
     }
   }
 
   @media (max-width: 767px) {
-    [data-carousel-item]:not([data-offset='0']) {
+    [data-carousel-item]:not([data-offset="0"]) {
       opacity: 0 !important;
       pointer-events: none !important;
     }
@@ -137,13 +178,18 @@ const slotMap: Record<number, { x: number; y: number; scale: number; opacity: nu
 </style>
 
 <script>
-  const carousel = document.querySelector<HTMLElement>('[data-phone-carousel]');
+  const carousel = document.querySelector<HTMLElement>("[data-phone-carousel]");
   if (carousel) {
-    const items = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-carousel-item]'));
+    const items = Array.from(
+      carousel.querySelectorAll<HTMLButtonElement>("[data-carousel-item]"),
+    );
     const total = items.length;
     let activeIndex = Number(carousel.dataset.activeIndex ?? 3);
 
-    const slotMap: Record<number, { x: number; y: number; scale: number; opacity: number; z: number }> = {
+    const slotMap: Record<
+      number,
+      { x: number; y: number; scale: number; opacity: number; z: number }
+    > = {
       [-3]: { x: -856.5, y: 19, scale: 0.773, opacity: 0, z: 0 },
       [-2]: { x: -582.5, y: 19, scale: 0.773, opacity: 1, z: 5 },
       [-1]: { x: -308.5, y: 19, scale: 0.773, opacity: 1, z: 10 },
@@ -174,7 +220,7 @@ const slotMap: Record<number, { x: number; y: number; scale: number; opacity: nu
         // Avoid animating across the screen when wrapping between hidden edge slots (+3 <-> -3)
         const isWrapJump = Math.abs(prevOffset - offset) > 3;
         if (isWrapJump) {
-          item.dataset.noAnim = 'true';
+          item.dataset.noAnim = "true";
         } else {
           delete item.dataset.noAnim;
         }
@@ -183,14 +229,14 @@ const slotMap: Record<number, { x: number; y: number; scale: number; opacity: nu
         item.style.transform = `translate3d(calc(-50% + ${slot.x}px), ${slot.y}px, 0) scale(${slot.scale})`;
         item.style.opacity = String(slot.opacity);
         item.style.zIndex = String(slot.z);
-        item.style.pointerEvents = isHidden ? 'none' : 'auto';
-        item.classList.toggle('cursor-default', isCenter);
-        item.classList.toggle('cursor-pointer', !isCenter);
+        item.style.pointerEvents = isHidden ? "none" : "auto";
+        item.classList.toggle("cursor-default", isCenter);
+        item.classList.toggle("cursor-pointer", !isCenter);
 
         if (isHidden) {
-          item.setAttribute('aria-hidden', 'true');
+          item.setAttribute("aria-hidden", "true");
         } else {
-          item.removeAttribute('aria-hidden');
+          item.removeAttribute("aria-hidden");
         }
         item.tabIndex = isHidden || isCenter ? -1 : 0;
 
@@ -203,7 +249,7 @@ const slotMap: Record<number, { x: number; y: number; scale: number; opacity: nu
     };
 
     items.forEach((item) => {
-      item.addEventListener('click', () => {
+      item.addEventListener("click", () => {
         const index = Number(item.dataset.index);
         if (index !== activeIndex) {
           updatePositions(index);
@@ -211,11 +257,11 @@ const slotMap: Record<number, { x: number; y: number; scale: number; opacity: nu
       });
     });
 
-    carousel.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') {
+    carousel.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
         e.preventDefault();
         updatePositions(activeIndex - 1);
-      } else if (e.key === 'ArrowRight') {
+      } else if (e.key === "ArrowRight") {
         e.preventDefault();
         updatePositions(activeIndex + 1);
       }
