@@ -1,0 +1,41 @@
+---
+import { AlertCircle, CheckCircle2 } from 'lucide-astro';
+import { problemSolutionPairs } from '../../data/site-data';
+import SectionHeading from '../ui/SectionHeading.astro';
+---
+
+<section id="masalah-solusi" class="section-anchor py-16 sm:py-24">
+  <div class="mx-auto max-w-[1140px] px-5">
+    <div class="reveal">
+      <SectionHeading
+        tag="Kenapa Monic?"
+        titleBefore="Dari Catatan yang "
+        highlight="Berantakan"
+        titleAfter=" ke Kendali Penuh."
+        description="Banyak orang gagal menabung bukan karena kurang penghasilan, melainkan karena tidak tahu ke mana uang kecil mengalir setiap hari."
+      />
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
+      {problemSolutionPairs.map((item, index) => (
+        <article class={`reveal reveal-delay-${index + 1} card-monic flex flex-col justify-between p-6`}>
+          <div>
+            <div class="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wider text-accent">
+              <AlertCircle class="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Masalah Umum #{index + 1}</span>
+            </div>
+            <p class="mt-2.5 text-[14.5px] leading-[1.6] text-body">{item.problem}</p>
+          </div>
+
+          <div class="mt-5 border-t border-border pt-4">
+            <div class="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wider text-safe">
+              <CheckCircle2 class="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Solusi Monic</span>
+            </div>
+            <p class="mt-2 text-[14.5px] font-medium leading-[1.6] text-ink">{item.solution}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
