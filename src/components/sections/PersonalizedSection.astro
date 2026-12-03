@@ -67,7 +67,7 @@ const personas = tabs.map((tab) => personaFeatures[tab.id]);
       aria-labelledby="persona-tab-solo"
       class="reveal relative mt-[36px] overflow-hidden rounded-[24px] border border-[#dce6f7] bg-white shadow-[0_28px_70px_-15px_rgba(0,72,255,0.65)]"
     >
-      <div id="persona-track" class="persona-track flex will-change-transform">
+      <div id="persona-track" class="persona-track flex">
         {personas.map((persona, idx) => (
           <div
             class="persona-slide w-full shrink-0"
@@ -127,9 +127,10 @@ const personas = tabs.map((tab) => personaFeatures[tab.id]);
                   <img
                     src={persona.image}
                     alt={persona.imageAlt}
-                    class="block h-auto w-full select-none drop-shadow-[0_16px_28px_rgba(0,72,255,0.65)] drop-shadow-[0_32px_56px_rgba(59,130,246,0.35)]"
+                    class="block h-auto w-full select-none"
                     draggable="false"
-                    loading="eager"
+                    decoding="async"
+                    loading={idx === 0 ? "eager" : "lazy"}
                   />
                 </div>
                 <div

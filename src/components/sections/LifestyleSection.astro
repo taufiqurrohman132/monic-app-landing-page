@@ -61,7 +61,7 @@ const slotMap: Record<
 <section id="features" class="relative px-5 pt-[80px]">
   <!-- Awan biru pekat di tengah, super halus dan menyebar di pinggir -->
   <div
-    class="pointer-events-none absolute inset-x-0 top-[120px] mx-auto h-[540px] max-w-[1040px] rounded-[50%] bg-[radial-gradient(ellipse_at_50%_52%,rgba(0,72,255,1)_0%,rgba(59,130,246,0.8)_25%,rgba(147,197,253,0.4)_55%,transparent_85%)] blur-[60px]"
+    class="pointer-events-none absolute inset-x-0 top-[90px] mx-auto h-[600px] max-w-[1120px] rounded-[50%] bg-[radial-gradient(ellipse_at_50%_52%,rgba(0,72,255,0.45)_0%,rgba(59,130,246,0.28)_30%,rgba(147,197,253,0.14)_58%,transparent_80%)]"
     aria-hidden="true"
   ></div>
 
@@ -81,7 +81,7 @@ const slotMap: Record<
     </p>
     <div class="reveal mt-[16px] flex flex-wrap items-center justify-center gap-[10px]">
       {audienceTabs.map((tab) => (
-        <span class="inline-flex h-[36px] items-center rounded-full bg-white/50 px-[16px] text-[13px] font-medium tracking-[-0.01em] text-[#0b2559] shadow-[0_8px_24px_-8px_rgba(0,56,216,0.28)] backdrop-blur-md">
+        <span class="inline-flex h-[36px] items-center rounded-full bg-white/90 px-[16px] text-[13px] font-medium tracking-[-0.01em] text-[#0b2559] shadow-[0_8px_24px_-8px_rgba(0,56,216,0.22)]">
           <span class="mr-1 font-semibold text-[#0048ff]">#</span>
           {tab.label}
         </span>
@@ -119,8 +119,9 @@ const slotMap: Record<
           <img
             src={img.src}
             alt={img.alt}
-            class="block h-auto w-full select-none drop-shadow-[0_24px_42px_rgba(0,72,255,0.28)]"
+            class="block h-auto w-full select-none"
             draggable="false"
+            decoding="async"
             loading={isCenter ? "eager" : "lazy"}
           />
         </button>
@@ -148,7 +149,6 @@ const slotMap: Record<
     transition:
       transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
       opacity 0.65s ease;
-    will-change: transform, opacity;
   }
 
   [data-carousel-item][data-no-anim="true"] {

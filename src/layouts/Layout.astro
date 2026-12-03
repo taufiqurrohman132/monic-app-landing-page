@@ -13,7 +13,7 @@ const {
 ---
 
 <!doctype html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="scroll-smooth motion-reduce:scroll-auto">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -50,7 +50,7 @@ const {
       id="app-toast"
       role="status"
       aria-live="polite"
-      class="pointer-events-none fixed bottom-6 right-6 z-50 flex w-[calc(100vw-2rem)] max-w-[390px] translate-y-4 items-start gap-3.5 rounded-[20px] border border-[#dce7fe] bg-white/95 p-4 opacity-0 shadow-[0_22px_48px_-14px_rgba(0,72,255,0.34)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] max-sm:left-1/2 max-sm:right-auto max-sm:-translate-x-1/2"
+      class="pointer-events-none fixed bottom-6 right-6 z-50 flex w-[calc(100vw-2rem)] max-w-[390px] translate-y-4 items-start gap-3.5 rounded-[20px] border border-[#dce7fe] bg-white p-4 opacity-0 shadow-[0_22px_48px_-14px_rgba(0,72,255,0.28)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] max-sm:left-1/2 max-sm:right-auto max-sm:-translate-x-1/2"
     >
       <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#eef4ff] text-[#0048ff]">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -76,44 +76,34 @@ const {
       </button>
     </div>
 
-    <!-- Lenis Smooth Scrolling & Global Reveal Script -->
+    <!-- Global Reveal & Toast Script -->
     <script>
-      import Lenis from 'lenis';
-
-      // Initialize Lenis smooth scroll
-      const lenis = new Lenis({
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        orientation: 'vertical',
-        gestureOrientation: 'vertical',
-        smoothWheel: true,
-      });
-
-      function raf(time: number) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-      }
-      requestAnimationFrame(raf);
-
       // Scroll Reveal Observer
-      const observerCallback: IntersectionObserverCallback = (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-            observer.unobserve(entry.target);
-          }
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealEls = document.querySelectorAll('.reveal');
+
+      if (prefersReducedMotion) {
+        revealEls.forEach((el) => el.classList.add('revealed'));
+      } else {
+        const observerCallback: IntersectionObserverCallback = (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        };
+
+        const observer = new IntersectionObserver(observerCallback, {
+          root: null,
+          rootMargin: '0px 0px -60px 0px',
+          threshold: 0.1,
         });
-      };
 
-      const observer = new IntersectionObserver(observerCallback, {
-        root: null,
-        rootMargin: '0px 0px -60px 0px',
-        threshold: 0.1,
-      });
-
-      document.querySelectorAll('.reveal').forEach((el) => {
-        observer.observe(el);
-      });
+        revealEls.forEach((el) => {
+          observer.observe(el);
+        });
+      }
 
       // Toast notifikasi untuk tombol unduh Android (Closed Testing) & iOS (Segera Hadir)
       const appToast = document.getElementById('app-toast');

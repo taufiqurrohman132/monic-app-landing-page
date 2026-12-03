@@ -18,10 +18,6 @@
 }
 
 @layer base {
-  html.lenis, html.lenis body { height: auto; }
-  .lenis.lenis-smooth { scroll-behavior: auto !important; }
-  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-  .lenis.lenis-stopped { overflow: hidden; }
   body {
     font-family: var(--font-sans);
     color: var(--color-ink);
@@ -71,7 +67,6 @@
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
-  will-change: opacity, transform;
 }
 
 .reveal.revealed {
@@ -146,5 +141,13 @@
   .btn-dark::before,
   .btn-light::before {
     transition: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-marquee {
+    animation: none;
   }
 }

@@ -16,8 +16,8 @@ const loop = [...pillFeatures, ...pillFeatures];
 <div class="mx-auto w-full max-w-[900px]">
   <p class="text-center text-[14px] font-normal tracking-[-0.01em] text-mute">See Our Top Notch Features</p>
   <!-- Marquee dengan tepi memudar -->
-  <div class="sky-fade mt-[22px] overflow-hidden rounded-[18px] bg-[linear-gradient(180deg,#f4f8ff,#fafcff)] py-[14px]">
-    <div class="flex w-max animate-marquee items-center gap-[12px] pr-[12px] hover:[animation-play-state:paused]">
+  <div data-marquee-wrap class="sky-fade mt-[22px] overflow-hidden rounded-[18px] bg-[linear-gradient(180deg,#f4f8ff,#fafcff)] py-[14px]">
+    <div data-marquee-track class="flex w-max animate-marquee items-center gap-[12px] pr-[12px] hover:[animation-play-state:paused]">
       {loop.map((pill) => (
         <div class="inline-flex h-[40px] shrink-0 items-center gap-[8px] rounded-[12px] border border-[#e2ebfa] bg-white px-[14px] text-[13.5px] font-medium tracking-[-0.01em] text-ink shadow-[0_6px_16px_-6px_rgba(0,72,255,0.22)]">
           <svg class="h-[16px] w-[16px] shrink-0 text-[#0048ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[pill.icon] ?? icons.sparkles} />
@@ -27,3 +27,19 @@ const loop = [...pillFeatures, ...pillFeatures];
     </div>
   </div>
 </div>
+
+<script>
+  const marqueeWrap = document.querySelector<HTMLElement>('[data-marquee-wrap]');
+  const marqueeTrack = document.querySelector<HTMLElement>('[data-marquee-track]');
+  if (marqueeWrap && marqueeTrack && 'IntersectionObserver' in window) {
+    const marqueeObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          marqueeTrack.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused';
+        });
+      },
+      { rootMargin: '100px 0px' }
+    );
+    marqueeObserver.observe(marqueeWrap);
+  }
+</script>

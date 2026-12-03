@@ -65,13 +65,14 @@ const stepScreens: Record<number, { src: string; alt: string }> = {
 
             <!-- Bagian Gambar: Preview Layar iPhone Asli Monic -->
             <div class={`relative flex h-[285px] items-start justify-center overflow-hidden px-[24px] ${isImageTop ? 'order-first pt-[22px]' : 'mt-[6px] pt-[12px]'}`}>
-              <div class="pointer-events-none absolute inset-x-0 top-[20px] mx-auto h-[200px] w-[240px] rounded-full bg-[radial-gradient(circle,rgba(0,72,255,0.28)_0%,rgba(59,130,246,0.2)_45%,transparent_75%)] blur-[20px]" aria-hidden="true"></div>
+              <div class="pointer-events-none absolute inset-x-0 top-[10px] mx-auto h-[220px] w-[260px] rounded-full bg-[radial-gradient(circle,rgba(0,72,255,0.22)_0%,rgba(59,130,246,0.14)_45%,transparent_72%)]" aria-hidden="true"></div>
               <div class="relative z-10 w-[248px]">
                 <img
                   src={screen.src}
                   alt={screen.alt}
-                  class="block h-auto w-full select-none drop-shadow-[0_24px_42px_rgba(0,72,255,0.32)]"
+                  class="block h-auto w-full select-none"
                   draggable="false"
+                  decoding="async"
                   loading="lazy"
                 />
               </div>
