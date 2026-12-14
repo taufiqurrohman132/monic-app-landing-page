@@ -58,7 +58,7 @@ const slotMap: Record<
 };
 ---
 
-<section id="features" class="relative px-5 pt-[80px]">
+<section id="features" class="relative px-5 pt-[56px] md:pt-[80px]">
   <!-- Awan biru pekat di tengah, super halus dan menyebar di pinggir -->
   <div
     class="pointer-events-none absolute inset-x-0 top-[90px] mx-auto h-[600px] max-w-[1120px] rounded-[50%] bg-[radial-gradient(ellipse_at_50%_52%,rgba(0,72,255,0.45)_0%,rgba(59,130,246,0.28)_30%,rgba(147,197,253,0.14)_58%,transparent_80%)]"
@@ -95,7 +95,7 @@ const slotMap: Record<
     data-active-index={initialActive}
     tabindex="0"
     aria-label="Galeri layar aplikasi Monic"
-    class="reveal relative mx-auto mt-[56px] h-[620px] max-w-[1300px] overflow-hidden focus:outline-none [mask-image:linear-gradient(90deg,transparent_0,#000_14%,#000_86%,transparent_100%)] max-md:h-[600px] max-md:[mask-image:none]"
+    class="reveal relative mx-auto mt-[40px] h-[620px] max-w-[1300px] overflow-hidden focus:outline-none [mask-image:linear-gradient(90deg,transparent_0,#000_14%,#000_86%,transparent_100%)] md:mt-[56px] max-md:h-[510px] max-md:[mask-image:none]"
   >
     {screenImages.map((img, i) => {
       const offset = getCircularOffset(i, initialActive, total);
@@ -113,7 +113,7 @@ const slotMap: Record<
           }
           aria-hidden={isHidden ? "true" : undefined}
           tabindex={isHidden || isCenter ? -1 : 0}
-          class={`absolute left-1/2 top-0 w-[304px] origin-top select-none rounded-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 ${isCenter ? "cursor-default" : "cursor-pointer"}`}
+          class={`absolute left-1/2 top-0 w-[250px] origin-top select-none rounded-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 sm:w-[276px] md:w-[304px] ${isCenter ? "cursor-default" : "cursor-pointer"}`}
           style={`transform: translate3d(calc(-50% + ${slot.x}px), ${slot.y}px, 0) scale(${slot.scale}); opacity: ${slot.opacity}; z-index: ${slot.z}; pointer-events: ${isHidden ? "none" : "auto"};`}
         >
           <img
@@ -129,6 +129,27 @@ const slotMap: Record<
     })}
     <!-- Kabut bawah -->
     <div class="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[70px] bg-gradient-to-t from-white to-transparent"></div>
+  </div>
+
+  <!-- Navigasi geser khusus mobile (md:hidden) -->
+  <div class="mt-4 flex items-center justify-center gap-3 md:hidden">
+    <button
+      type="button"
+      data-carousel-prev
+      aria-label="Layar sebelumnya"
+      class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#dce6f7] bg-white text-ink shadow-sm transition-colors hover:bg-[#eef4ff]"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+    </button>
+    <span class="text-[12.5px] font-medium text-mute">Geser layar aplikasi</span>
+    <button
+      type="button"
+      data-carousel-next
+      aria-label="Layar berikutnya"
+      class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#dce6f7] bg-white text-ink shadow-sm transition-colors hover:bg-[#eef4ff]"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+    </button>
   </div>
 
   <div class="reveal relative mx-auto mt-[40px] max-w-[690px] text-center">
@@ -266,5 +287,35 @@ const slotMap: Record<
         updatePositions(activeIndex + 1);
       }
     });
+
+    // Dukungan tombol & swipe sentuh untuk mobile
+    document.querySelector('[data-carousel-prev]')?.addEventListener('click', () => {
+      updatePositions(activeIndex - 1);
+    });
+    document.querySelector('[data-carousel-next]')?.addEventListener('click', () => {
+      updatePositions(activeIndex + 1);
+    });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    carousel.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+      },
+      { passive: true },
+    );
+    carousel.addEventListener(
+      "touchend",
+      (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          updatePositions(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+        }
+      },
+      { passive: true },
+    );
   }
 </script>

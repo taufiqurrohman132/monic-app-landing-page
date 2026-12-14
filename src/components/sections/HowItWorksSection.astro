@@ -19,7 +19,7 @@ const stepScreens: Record<number, { src: string; alt: string }> = {
 };
 ---
 
-<section id="how-it-works" class="px-5 pt-[170px]">
+<section id="how-it-works" class="px-5 pt-[96px] md:pt-[170px]">
   <div class="mx-auto max-w-[1080px]">
     <div class="reveal">
       <SectionHeading
@@ -30,7 +30,7 @@ const stepScreens: Record<number, { src: string; alt: string }> = {
       />
     </div>
 
-    <div class="mt-[56px] grid grid-cols-1 gap-[24px] md:grid-cols-3">
+    <div class="mt-[40px] grid grid-cols-1 gap-[24px] md:mt-[56px] md:grid-cols-3">
       {howItWorksSteps.map((step, index) => {
         const screen = stepScreens[step.number];
         const isImageTop = step.number === 2;
@@ -64,9 +64,9 @@ const stepScreens: Record<number, { src: string; alt: string }> = {
             </div>
 
             <!-- Bagian Gambar: Preview Layar iPhone Asli Monic -->
-            <div class={`relative flex h-[285px] items-start justify-center overflow-hidden px-[24px] ${isImageTop ? 'order-first pt-[22px]' : 'mt-[6px] pt-[12px]'}`}>
+            <div class={`relative flex h-[250px] items-start justify-center overflow-hidden px-[24px] sm:h-[285px] ${isImageTop ? 'order-first pt-[22px]' : 'mt-[6px] pt-[12px]'}`}>
               <div class="pointer-events-none absolute inset-x-0 top-[10px] mx-auto h-[220px] w-[260px] rounded-full bg-[radial-gradient(circle,rgba(0,72,255,0.22)_0%,rgba(59,130,246,0.14)_45%,transparent_72%)]" aria-hidden="true"></div>
-              <div class="relative z-10 w-[248px]">
+              <div class="relative z-10 w-[220px] sm:w-[248px]">
                 <img
                   src={screen.src}
                   alt={screen.alt}

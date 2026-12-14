@@ -2,7 +2,7 @@
 import SectionHeading from '../ui/SectionHeading.astro';
 ---
 
-<section class="px-5 pt-[170px]">
+<section class="px-5 pt-[96px] md:pt-[170px]">
   <div class="mx-auto max-w-[1080px]">
     <!-- Header: judul kiri, deskripsi kanan -->
     <div class="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -17,12 +17,12 @@ import SectionHeading from '../ui/SectionHeading.astro';
     </div>
 
     <!-- Bento grid: 351 | 707, gap 22 -->
-    <div class="mt-[56px] grid grid-cols-1 gap-[22px] lg:grid-cols-[351px_1fr]">
+    <div class="mt-[40px] grid grid-cols-1 gap-[22px] md:mt-[56px] lg:grid-cols-[351px_1fr]">
       <!-- Card 1: Dashboard & Sisa Anggaran (Mockup 3D) -->
-      <article class="reveal relative h-[557px] overflow-hidden rounded-[26px] bg-[linear-gradient(180deg,#0037d8_0%,#0052ff_52%,#4c8dff_100%)] p-[26px] text-white shadow-[0_22px_48px_-20px_rgba(0,72,255,0.55)]">
+      <article class="reveal relative h-[460px] overflow-hidden rounded-[26px] bg-[linear-gradient(180deg,#0037d8_0%,#0052ff_52%,#4c8dff_100%)] p-[26px] text-white shadow-[0_22px_48px_-20px_rgba(0,72,255,0.55)] sm:h-[520px] md:h-[557px]">
         <h3 class="text-[20px] font-medium leading-[1.3] tracking-[-0.03em]">Ringkasan Saldo &amp; Anggaran</h3>
         <p class="mt-[14px] max-w-[270px] text-[14px] leading-[24px] text-white/85">Pantau total saldo, pemasukan, pengeluaran, dan sisa anggaran langsung di beranda.</p>
-        <div class="absolute left-1/3 top-[146px] w-[286px] -translate-x-1/2">
+        <div class="absolute left-1/2 top-[156px] w-[240px] -translate-x-1/2 sm:w-[270px] md:left-1/3 md:top-[146px] md:w-[286px]">
           <img
             src={encodeURI('/image/phone-kanan/iMockup - iPhone 15 Pro Max (22).webp')}
             alt="Tampilan Dashboard aplikasi Monic"
@@ -37,7 +37,7 @@ import SectionHeading from '../ui/SectionHeading.astro';
 
       <div class="flex flex-col gap-[22px]">
         <!-- Card 2: Pengingat Batas Anggaran (midnight navy) -->
-        <article class="reveal relative h-[192px] overflow-hidden rounded-[26px] bg-[linear-gradient(135deg,#0a1633_0%,#102554_55%,#19387a_100%)] p-[26px] text-white">
+        <article class="reveal relative min-h-[160px] overflow-hidden rounded-[26px] bg-[linear-gradient(135deg,#0a1633_0%,#102554_55%,#19387a_100%)] p-[26px] text-white sm:h-[192px]">
           <div class="pointer-events-none absolute inset-0 opacity-25 [background-image:repeating-linear-gradient(105deg,rgba(147,197,253,.22)_0_1px,transparent_1px_9px)]" aria-hidden="true"></div>
           <div class="relative max-w-[300px]">
             <h3 class="text-[20px] font-medium leading-[1.3] tracking-[-0.03em]">Pengingat Batas 80% &amp; 100%</h3>
@@ -58,11 +58,11 @@ import SectionHeading from '../ui/SectionHeading.astro';
 
         <div class="grid grid-cols-1 gap-[22px] sm:grid-cols-[343px_1fr]">
           <!-- Card 3: Catat Transaksi Cepat (sesuai UI Tambah Transaksi Monic) -->
-          <article class="reveal relative h-[342px] overflow-hidden rounded-[26px] bg-[linear-gradient(180deg,#071d49_0%,#0d337a_55%,#1649a8_100%)] p-[26px] text-white">
+          <article class="reveal relative overflow-hidden rounded-[26px] bg-[linear-gradient(180deg,#071d49_0%,#0d337a_55%,#1649a8_100%)] p-[26px] pb-0 text-white sm:h-[342px] sm:pb-[26px]">
             <h3 class="text-[20px] font-medium leading-[1.3] tracking-[-0.03em]">Catat Transaksi Sekejap</h3>
             <p class="mt-[10px] max-w-[290px] text-[14px] leading-[22px] text-white/85">Pilih pengeluaran atau pemasukan, ketik nominal, dan simpan dalam hitungan detik.</p>
 
-            <div class="absolute inset-x-[22px] top-[128px] rounded-t-[20px] bg-white p-[16px] text-ink shadow-[0_18px_36px_-14px_rgba(0,72,255,0.32)]">
+            <div class="mt-[22px] rounded-t-[20px] bg-white p-[16px] text-ink shadow-[0_18px_36px_-14px_rgba(0,72,255,0.32)] sm:absolute sm:inset-x-[22px] sm:top-[128px] sm:mt-0">
               <!-- Segmented toggle Pengeluaran / Pemasukan -->
               <div class="grid grid-cols-2 rounded-full bg-[#f1f5f9] p-[3px] text-center text-[11px] font-medium">
                 <span class="rounded-full bg-white py-[5px] text-red-600 shadow-[0_2px_8px_-2px_rgba(0,72,255,0.18)]">Pengeluaran</span>
@@ -96,11 +96,11 @@ import SectionHeading from '../ui/SectionHeading.astro';
           </article>
 
           <!-- Card 4: Wawasan & Multi-Aset (Ringkasan Akun Terpadu) -->
-          <article class="reveal relative h-[342px] overflow-hidden rounded-[26px] bg-[linear-gradient(180deg,#0052ff_0%,#2d7aff_52%,#66a3ff_100%)] p-[26px] text-white">
+          <article class="reveal relative overflow-hidden rounded-[26px] bg-[linear-gradient(180deg,#0052ff_0%,#2d7aff_52%,#66a3ff_100%)] p-[26px] text-white sm:h-[342px]">
             <h3 class="text-[20px] font-medium leading-[1.3] tracking-[-0.03em]">Multi-Aset &amp; Wawasan</h3>
             <p class="mt-[10px] max-w-[270px] text-[14px] leading-[22px] text-white/90">Gabungkan Bank, E-Wallet, dan Tunai serta pantau pertumbuhan saldo.</p>
 
-            <div class="absolute inset-x-[22px] top-[128px] rounded-[20px] bg-white/30 p-[8px] ring-1 ring-white/45">
+            <div class="mt-[22px] rounded-[20px] bg-white/30 p-[8px] ring-1 ring-white/45 sm:absolute sm:inset-x-[22px] sm:top-[128px] sm:mt-0">
               <div class="rounded-[14px] bg-white p-[14px] text-ink shadow-[0_12px_26px_-12px_rgba(0,72,255,0.28)]">
                 <div class="flex items-center justify-between">
                   <div>

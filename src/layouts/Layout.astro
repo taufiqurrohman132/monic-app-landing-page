@@ -1,15 +1,35 @@
 ---
 import '../styles/global.css';
+import JsonLdSchema, { type BreadcrumbItem } from '../components/seo/JsonLdSchema.astro';
 
 interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
+  includeFaq?: boolean;
+  includeAppSchema?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  noindex?: boolean;
+  preloadHeroImage?: boolean;
 }
 
 const {
   title = 'Monic - Aplikasi Pencatat Keuangan, Anggaran & Aset Harian',
   description = 'Catat pengeluaran dan pemasukan dalam hitungan detik, pantau total saldo Bank, E-Wallet, dan Tunai, serta atur pengingat batas anggaran otomatis bersama Monic.',
+  ogImage = '/image/logo/monic-logo-v4.webp',
+  includeFaq = false,
+  includeAppSchema = false,
+  breadcrumbs = [],
+  noindex = false,
+  preloadHeroImage = false,
 } = Astro.props;
+
+const siteUrl = (Astro.site?.toString() ?? 'https://monic.trapp.workers.dev').replace(/\/$/, '');
+const canonicalUrl = new URL(Astro.url.pathname, `${siteUrl}/`).toString();
+const absoluteOgImage = new URL(ogImage, `${siteUrl}/`).toString();
+const robotsContent = noindex
+  ? 'noindex, follow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 ---
 
 <!doctype html>
@@ -18,7 +38,10 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/webp" href="/image/logo/monic-logo-v4.webp" />
+    <link rel="canonical" href={canonicalUrl} />
     <meta name="generator" content={Astro.generator} />
+    <meta name="robots" content={robotsContent} />
+    <meta name="theme-color" content="#0048ff" />
 
     <!-- Primary Meta Tags -->
     <title>{title}</title>
@@ -27,9 +50,42 @@ const {
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Monic" />
+    <meta property="og:locale" content="id_ID" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/image/logo/monic-logo-v4.webp" />
+    <meta property="og:image" content={absoluteOgImage} />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteOgImage} />
+
+    <!-- AI Discovery (GSO / GEO) -->
+    <link rel="alternate" type="text/plain" title="LLMs Summary" href="/llms.txt" />
+
+    {preloadHeroImage && (
+      <link
+        rel="preload"
+        as="image"
+        href="/image/iMockup%20-%20iPhone%2015%20Pro%20Max%20Tengah.webp"
+        type="image/webp"
+        fetchpriority="high"
+      />
+    )}
+
+    <JsonLdSchema
+      siteUrl={siteUrl}
+      canonicalUrl={canonicalUrl}
+      title={title}
+      description={description}
+      imageUrl={absoluteOgImage}
+      includeFaq={includeFaq}
+      includeAppSchema={includeAppSchema}
+      breadcrumbs={breadcrumbs}
+    />
 
     <!-- Google Fonts: Inter (UI) & Plus Jakarta Sans (isi mockup ponsel) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

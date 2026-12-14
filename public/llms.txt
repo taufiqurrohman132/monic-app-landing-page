@@ -1,0 +1,17 @@
+# Monic
+
+> Aplikasi pencatat keuangan, pengatur anggaran, dan pelacak aset harian gratis untuk Android (iOS segera hadir).
+
+Monic membantu pengguna di Indonesia mencatat pengeluaran dan pemasukan dalam hitungan detik, menggabungkan saldo dari akun Bank (seperti BCA, Mandiri), E-Wallet (seperti GoPay), dan Tunai ke dalam satu Total Saldo Gabungan, serta mengatur pengingat batas anggaran otomatis di 80% dan 100%.
+
+## Halaman Utama & Informasi
+- [Beranda](https://monic.trapp.workers.dev/): Gambaran fitur utama, cara kerja, dan FAQ Monic
+- [Kebijakan Privasi](https://monic.trapp.workers.dev/kebijakan-privasi): Pengelolaan data transaksi, akun, dan privasi pengguna
+- [Syarat & Ketentuan](https://monic.trapp.workers.dev/syarat-ketentuan): Ketentuan penggunaan aplikasi dan situs web Monic
+- [Dokumentasi Lengkap untuk AI](https://monic.trapp.workers.dev/llms-full.txt): Ringkasan lengkap fitur, target pengguna, cara kerja, dan FAQ
+
+## Fakta Singkat
+- **Harga**: 100% Gratis (tanpa biaya langganan bulanan)
+- **Platform**: Android (saat ini dalam tahap Closed Testing di Google Play); versi iOS (App Store) dalam pengembangan
+- **Mata Uang & Bahasa**: Rupiah (IDR), Bahasa Indonesia
+- **Kontak Dukungan**: monicapp.support@gmail.com

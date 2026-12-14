@@ -40,15 +40,16 @@ import FeaturesPills from './FeaturesPills.astro';
   </div>
 
   <!-- Showcase 3 ponsel + lengkung langit (lengkung mulai 98px di bawah tombol, ponsel 130px di bawah puncak lengkung) -->
-  <div class="reveal reveal-delay-4 relative mx-auto mt-[98px] h-[630px] w-full max-w-[900px] select-none overflow-hidden">
-    <div class="pointer-events-none absolute left-1/2 top-0 h-[900px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_50%_0%,#0048ff_0%,#3b82f6_28%,#bfdbfe_54%,#ffffff_74%)]" aria-hidden="true"></div>
+  <div class="reveal reveal-delay-4 relative mx-auto mt-[52px] h-[450px] w-full max-w-[900px] select-none overflow-hidden sm:mt-[72px] sm:h-[540px] md:mt-[98px] md:h-[630px]">
+    <div class="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_50%_0%,#0048ff_0%,#3b82f6_28%,#bfdbfe_54%,#ffffff_74%)] sm:h-[720px] sm:w-[720px] md:h-[900px] md:w-[900px]" aria-hidden="true"></div>
 
     <div class="absolute left-1/2 top-[275px] hidden w-[300px] -translate-x-[440px] md:block">
       <img
         src="/image/iMockup%20-%20iPhone%2015%20Pro%20Max%20Kiri.webp"
         alt="Tampilan halaman Akun aplikasi Monic di iPhone"
-        width="1865"
-        height="3840"
+        width="900"
+        height="1854"
+        loading="lazy"
         decoding="async"
         draggable="false"
         class="h-auto w-full"
@@ -58,27 +59,29 @@ import FeaturesPills from './FeaturesPills.astro';
       <img
         src="/image/iMockup%20-%20iPhone%2015%20Pro%20Max%20Kanan.webp"
         alt="Tampilan halaman Transaksi aplikasi Monic di iPhone"
-        width="1894"
-        height="3840"
+        width="900"
+        height="1824"
+        loading="lazy"
         decoding="async"
         draggable="false"
         class="h-auto w-full"
       />
     </div>
-    <div class="absolute left-1/2 top-[130px] z-10 w-[379px] max-w-[78vw] -translate-x-1/2">
+    <div class="absolute left-1/2 top-[72px] z-10 w-[260px] max-w-[74vw] -translate-x-1/2 sm:top-[100px] sm:w-[320px] md:top-[130px] md:w-[379px] md:max-w-[78vw]">
       <img
         src="/image/iMockup%20-%20iPhone%2015%20Pro%20Max%20Tengah.webp"
         alt="Tampilan Dashboard utama aplikasi Monic di iPhone"
-        width="1742"
-        height="3609"
+        width="900"
+        height="1864"
         fetchpriority="high"
+        loading="eager"
         decoding="async"
         draggable="false"
         class="h-auto w-full"
       />
     </div>
 
-    <div class="pointer-events-none absolute inset-x-[-60px] bottom-0 z-20 h-[230px] bg-gradient-to-t from-white via-white/95 to-transparent"></div>
+    <div class="pointer-events-none absolute inset-x-[-60px] bottom-0 z-20 h-[140px] bg-gradient-to-t from-white via-white/95 to-transparent md:h-[230px]"></div>
   </div>
 
   <!-- Pill fitur -->

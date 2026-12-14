@@ -1,0 +1,47 @@
+# Monic — Aplikasi Pencatat Keuangan, Anggaran & Aset Harian
+
+> Ringkasan lengkap dan terstruktur untuk mesin pencari generatif (GSO/GEO) dan sistem AI (AIO).
+
+## Apa itu Monic?
+Monic adalah aplikasi pencatat keuangan pribadi, pengatur anggaran, dan pelacak multi-akun harian yang 100% gratis tanpa biaya langganan bulanan. Monic dirancang untuk mahasiswa & anak kos, pekerja kantoran, freelancer, keluarga muda, dan pebisnis kecil di Indonesia.
+
+## Fitur Utama
+1. **Catat Transaksi Cepat (~3 detik)**: Keypad nominal cepat untuk pengeluaran dan pemasukan, lengkap dengan tanggal, waktu, kategori, sumber dana, dan catatan. Detail transaksi dapat diubah, disalin, dibagikan, atau dihapus kapan saja.
+2. **Multi-Akun & Total Saldo Gabungan**: Satukan saldo dari berbagai rekening Bank (misalnya BCA, Mandiri), E-Wallet (misalnya GoPay), dan uang Tunai dalam satu Total Saldo Gabungan beserta indikator pertumbuhan aset bulanan.
+3. **Mode Privasi Saldo**: Ikon mata di Beranda dan halaman Akun untuk menyembunyikan atau menampilkan nominal saldo secara instan saat membuka aplikasi di tempat umum.
+4. **Pengingat Batas Anggaran Otomatis (80% & 100%)**: Atur batas anggaran per kategori (seperti Belanja, Makanan & Minuman, Tagihan & Utilitas, Transportasi) dengan notifikasi otomatis saat pemakaian mencapai 80% dan 100%.
+5. **Wawasan & Grafik**: Grafik donat distribusi pengeluaran, ringkasan sisa anggaran, dan tingkat tabungan.
+6. **Tampilan Personal**: Mode Terang, Gelap, atau Ikuti Sistem, serta 6 pilihan warna aksen (Biru, Zamrud, Violet, Koral, Toska, Amber) dan pengelolaan kategori kustom.
+
+## Cara Kerja Monic
+1. **Tambahkan Akun & Saldo**: Masukkan akun Bank, E-Wallet, atau Tunai untuk melihat Total Saldo Gabungan.
+2. **Catat Transaksi Sekejap**: Tekan tombol `+` untuk mencatat pengeluaran atau pemasukan beserta kategori dan sumber dana.
+3. **Pantau Wawasan & Batas**: Pantau grafik donat dan aktifkan pengingat anggaran otomatis di 80% serta 100%.
+
+## Pertanyaan yang Sering Diajukan (FAQ)
+
+### Apakah Monic benar-benar gratis digunakan?
+Ya, Monic 100% gratis tanpa biaya langganan bulanan. Seluruh fitur pencatatan transaksi, multi-akun, statistik grafik donat, pengingat anggaran, hingga kustomisasi tema dapat langsung dinikmati.
+
+### Akun atau sumber dana apa saja yang bisa dicatat di Monic?
+Pengguna dapat menambahkan berbagai akun Bank (seperti BCA, Mandiri), E-Wallet (seperti GoPay), maupun uang Tunai, lalu melihat Total Saldo Gabungan secara otomatis.
+
+### Bagaimana cara kerja pengingat batas anggaran?
+Di menu Pengaturan Notifikasi, pengguna dapat mengaktifkan pengingat per kategori (Belanja, Makanan & Minuman, Tagihan & Utilitas, Transportasi) pada ambang batas 80% dan 100%.
+
+### Bisakah saya menyembunyikan saldo saat membuka aplikasi di tempat umum?
+Bisa. Pada kartu Total Saldo di Beranda maupun halaman Akun, tersedia ikon mata untuk menyembunyikan atau menampilkan nominal saldo secara instan.
+
+### Apakah kategori dan tampilan aplikasinya bisa disesuaikan?
+Tentu. Pengguna dapat mengelola kategori transaksi sendiri serta memilih mode Terang, Gelap, atau Ikuti Sistem bersama 6 pilihan warna aksen (Biru, Zamrud, Violet, Koral, Toska, Amber).
+
+### Apa saja yang bisa dilakukan di halaman Detail Transaksi?
+Pengguna dapat melihat tanggal & waktu, kategori, sumber dana, serta catatan transaksi, lalu langsung melakukan aksi Ubah, Salin, Bagikan, atau Hapus.
+
+## Status Ketersediaan & Kontak
+- **Situs Resmi**: https://monic.trapp.workers.dev/
+- **Android**: Dalam tahap Closed Testing di Google Play (hubungi email dukungan untuk ikut mencoba).
+- **iOS (App Store)**: Segera hadir (dalam tahap pengembangan).
+- **Email Dukungan**: monicapp.support@gmail.com
+- **Kebijakan Privasi**: https://monic.trapp.workers.dev/kebijakan-privasi
+- **Syarat & Ketentuan**: https://monic.trapp.workers.dev/syarat-ketentuan

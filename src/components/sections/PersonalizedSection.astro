@@ -11,7 +11,7 @@ const tabs = [
 const personas = tabs.map((tab) => personaFeatures[tab.id]);
 ---
 
-<section id="about" class="px-5 pt-[154px]">
+<section id="about" class="px-5 pt-[96px] md:pt-[154px]">
   <div class="panel-soft relative mx-auto max-w-[1080px] overflow-hidden rounded-[30px] px-[18px] pb-[42px] pt-[60px] sm:px-[52px]">
     <!-- Pola titik halus -->
     <div
@@ -36,7 +36,7 @@ const personas = tabs.map((tab) => personaFeatures[tab.id]);
         id="persona-tab-container"
         role="tablist"
         aria-label="Fitur personalisasi Monic"
-        class="relative inline-flex max-w-full flex-wrap items-center justify-center gap-[2px] rounded-full border border-[#dce6f7] bg-white/85 p-[5px]"
+        class="relative inline-flex max-w-full flex-wrap items-center justify-center gap-[2px] rounded-[22px] border border-[#dce6f7] bg-white/85 p-[5px] sm:rounded-full"
       >
         <div
           id="persona-tab-indicator"
@@ -52,7 +52,7 @@ const personas = tabs.map((tab) => personaFeatures[tab.id]);
             aria-controls="persona-showcase-panel"
             data-index={idx}
             data-persona-id={tab.id}
-            class={`persona-tab relative z-10 h-[42px] cursor-pointer rounded-full px-[20px] text-[14px] font-medium tracking-[-0.01em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${idx === 0 ? "text-white" : "text-ink"}`}
+            class={`persona-tab relative z-10 h-[38px] cursor-pointer rounded-full px-[14px] text-[13px] font-medium tracking-[-0.01em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 sm:h-[42px] sm:px-[20px] sm:text-[14px] ${idx === 0 ? "text-white" : "text-ink"}`}
           >
             {tab.label}
           </button>
@@ -118,12 +118,12 @@ const personas = tabs.map((tab) => personaFeatures[tab.id]);
               </div>
 
               <!-- Kolom Kanan: Mockup Layar Asli Monic -->
-              <div class="relative flex h-[400px] items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_45%,#dbeafe_0%,#eff6ff_58%,#f8fafc_100%)] px-[20px] py-[28px] sm:h-[480px] lg:h-[520px]">
+              <div class="relative flex h-[340px] items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_45%,#dbeafe_0%,#eff6ff_58%,#f8fafc_100%)] px-[20px] py-[28px] sm:h-[480px] lg:h-[520px]">
                 <div
                   class="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(#cbdcf7_1px,transparent_1px)] [background-size:14px_14px]"
                   aria-hidden="true"
                 ></div>
-                <div class="relative w-[420px] sm:w-[470px]">
+                <div class="relative w-full max-w-[320px] sm:w-[470px] sm:max-w-none">
                   <img
                     src={persona.image}
                     alt={persona.imageAlt}

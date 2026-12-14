@@ -1,0 +1,137 @@
+---
+import { faqItems, pillFeatures, siteMetadata } from '../../data/site-data';
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  siteUrl: string;
+  canonicalUrl: string;
+  title: string;
+  description: string;
+  imageUrl: string;
+  includeFaq?: boolean;
+  includeAppSchema?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+}
+
+const {
+  siteUrl,
+  canonicalUrl,
+  title,
+  description,
+  imageUrl,
+  includeFaq = false,
+  includeAppSchema = false,
+  breadcrumbs = [],
+} = Astro.props;
+
+const organizationId = `${siteUrl}/#organization`;
+const websiteId = `${siteUrl}/#website`;
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: siteMetadata.name,
+    url: siteUrl,
+    logo: {
+      '@type': 'ImageObject',
+      url: imageUrl,
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email: 'monicapp.support@gmail.com',
+      contactType: 'customer support',
+      availableLanguage: ['Indonesian'],
+    },
+  },
+  {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    name: siteMetadata.name,
+    description: siteMetadata.description,
+    url: siteUrl,
+    inLanguage: 'id-ID',
+    publisher: {
+      '@id': organizationId,
+    },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    inLanguage: 'id-ID',
+    isPartOf: {
+      '@id': websiteId,
+    },
+    about: {
+      '@id': organizationId,
+    },
+  },
+];
+
+if (includeAppSchema) {
+  graph.push({
+    '@type': 'SoftwareApplication',
+    '@id': `${siteUrl}/#app`,
+    name: siteMetadata.name,
+    alternateName: `${siteMetadata.name} App`,
+    description: siteMetadata.description,
+    url: siteUrl,
+    image: imageUrl,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Android',
+    inLanguage: 'id-ID',
+    isAccessibleForFree: true,
+    featureList: pillFeatures.map((feature) => feature.title),
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'IDR',
+      availability: 'https://schema.org/InStock',
+    },
+    publisher: {
+      '@id': organizationId,
+    },
+  });
+}
+
+if (includeFaq && faqItems.length > 0) {
+  graph.push({
+    '@type': 'FAQPage',
+    '@id': `${siteUrl}/#faq`,
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  });
+}
+
+if (breadcrumbs.length > 0) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      item: crumb.url,
+    })),
+  });
+}
+
+const schemaPayload = {
+  '@context': 'https://schema.org',
+  '@graph': graph,
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schemaPayload)} />
